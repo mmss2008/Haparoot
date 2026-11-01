@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="HaparootSpace/HaparootSpace.csproj" />
+  <Project Path="HaparootSpaceCore/HaparootSpaceCore.csproj" />
+  <Project Path="HaparootSpaceDataLayer/HaparootSpaceDataLayer.csproj" />
+  <Project Path="HaparootSpaceMenu/HaparootSpaceMenu.csproj" />
+</Solution>

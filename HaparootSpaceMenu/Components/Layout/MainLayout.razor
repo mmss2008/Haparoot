@@ -1,0 +1,36 @@
+﻿@inherits LayoutComponentBase
+
+<div class="page">
+    @* <div class="sidebar">
+        <NavMenu />
+    </div> *@
+    <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منو | هپروت</title>
+  <link rel="stylesheet" href="index.css">
+  @* <link rel="icon" type="image/png" href="Resources/Logotype.png"> *@
+</head>
+    <main>
+     <div class="wrap menu-hero">
+    <div>
+      <img class="menu-title-img" src="Resources/Logotype.png" alt="منوی کافه">
+    </div>
+    <p>همه‌چیز از کافه تا آشپزخونه‌مون، همینجا. بگرد، انتخاب کن، لذت ببر.</p>
+    <div class="legend">
+      <span><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"> گرم</span>
+      <span><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"> سرد</span>
+    </div>
+  </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>

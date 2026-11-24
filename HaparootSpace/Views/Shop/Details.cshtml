@@ -1,12 +1,22 @@
 @model Product
 @{
-    ViewData["Title"] = Model.Name;
-    ViewData["Description"] = Model.Description;
     var isBakery = Model.ProductGroupId == HaparootSpaceDataLayer.Context.ProductGroupIds.Bakery;
     var back = isBakery ? "/bakery" : "/accessory";
     var photo = !string.IsNullOrEmpty(Model.ImageUrl) && Model.ImageUrl.StartsWith(ImageUploadService.PublicPrefix);
     var img = string.IsNullOrEmpty(Model.ImageUrl) ? UiText.FallbackImage(Model.ProductGroupId) : Model.ImageUrl;
     var max = Math.Min(Model.StockQuantity, HaparootSpaceCore.Services.CartServices.MaxQuantityPerItem);
+    var group = UiText.GroupName(Model.ProductGroupId);
+
+    ViewData["Title"] = $"{Model.Name} | {group}";
+    ViewData["Description"] = string.IsNullOrWhiteSpace(Model.Description)
+        ? $"{Model.Name} از {group} کافه هپروت؛ قیمت {PersianText.Toman(Model.Price)}. سفارش آنلاین."
+        : $"{Model.Description} — {Model.Name} از {group} هپروت، {PersianText.Toman(Model.Price)}.";
+    ViewData["CanonicalPath"] = Seo.ProductPathEscaped(Model);
+    ViewData["OgType"] = "product";
+    ViewData["OgImage"] = img;
+    var baseUrl = Seo.BaseUrl(Context, SeoOpts.Value);
+    ViewData.AddJsonLd(Seo.Product(baseUrl, Model));
+    ViewData.AddJsonLd(Seo.Breadcrumbs(baseUrl, ("کافه هپروت", "/"), (group, back), (Model.Name, null)));
 }
 <partial name="_PageHero" model='new PageHeroModel(UiText.GroupName(Model.ProductGroupId), null, isBakery ? "orange" : "red")' />
 
@@ -24,7 +34,7 @@
         {
             <form method="post" action="/cart/add" asp-antiforgery="true" data-ajax-cart style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
                 <input type="hidden" name="productId" value="@Model.Id" />
-                <input type="hidden" name="returnUrl" value="/product/@Model.Id" />
+                <input type="hidden" name="returnUrl" value="@Seo.ProductPathEscaped(Model)" />
                 <div class="qty" data-qty>
                     <button type="button" data-step="1" aria-label="بیشتر">+</button>
                     <input type="number" name="quantity" value="1" min="1" max="@max" aria-label="تعداد" />

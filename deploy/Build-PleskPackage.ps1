@@ -23,8 +23,12 @@ param(
     [string]$DbName = "alamehap_haparootdb",
     [string]$DbUser = "alamehap_hpapp",
     [int]$MaxPartMB = 9,
-    [string]$OutDir = ""
+    [string]$OutDir = "",
+    # Update of a running site: leave out appsettings.Production.json so the server's secrets are kept.
+    [switch]$Update
 )
+# NOTE: keep this file ASCII-only. Windows PowerShell 5.1 reads BOM-less scripts in the ANSI code page,
+# so Persian text typed into this file ends up garbled (mojibake) in the generated files.
 
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
@@ -61,6 +65,10 @@ $bytes = New-Object byte[] 48
 [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
 $pepper = [Convert]::ToBase64String($bytes)
 
+# Default super admin display name, as JSON \u escapes built from code points (keeps the script ASCII).
+$adminNameJson = ((0x0645, 0x062F, 0x06CC, 0x0631, 0x0020, 0x0647, 0x067E, 0x0631, 0x0648, 0x062A) |
+    ForEach-Object { [string][char]92 + ('u{0:x4}' -f $_) }) -join ''   # [char]92 = backslash
+
 $connection = "Server=$DbServer;Database=$DbName;User Id=$DbUser;Password=PUT_DB_PASSWORD_HERE;TrustServerCertificate=True;Encrypt=True;MultipleActiveResultSets=False"
 
 $siteSettings = @"
@@ -89,7 +97,7 @@ $siteSettings = @"
     "SuperAdmin": {
       "Phone": "PUT_SUPERADMIN_MOBILE_09xxxxxxxxx",
       "Password": "PUT_SUPERADMIN_PASSWORD_MIN_10_CHARS",
-      "Name": "مدیر هپروت"
+      "Name": "$adminNameJson"
     }
   }
 }
@@ -110,6 +118,12 @@ $menuSettings = @"
 }
 "@
 [IO.File]::WriteAllText((Join-Path $stage "menu\appsettings.Production.json"), $menuSettings, $utf8)
+
+if ($Update) {
+    # The live server already has its own settings with the real secrets: never overwrite them.
+    Remove-Item (Join-Path $stage "site\appsettings.Production.json"), (Join-Path $stage "menu\appsettings.Production.json")
+    Write-Host "Update package: appsettings.Production.json is NOT included (server settings are kept)." -ForegroundColor Yellow
+}
 
 # Maintenance page shown while files are replaced (IIS serves app_offline.htm instead of the app).
 $offline = '<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Haparoot</title><body style="font-family:Tahoma,sans-serif;text-align:center;padding:70px 20px;background:#FFF7EA;color:#1A1A1A"><div style="font-size:64px">&#x1F33C;</div><h1>&#x62F;&#x627;&#x631;&#x6CC;&#x645; &#x628;&#x647;&#x200C;&#x631;&#x648;&#x632; &#x645;&#x6CC;&#x200C;&#x634;&#x6CC;&#x645;</h1><p>&#x686;&#x646;&#x62F; &#x62F;&#x642;&#x6CC;&#x642;&#x647; &#x62F;&#x6CC;&#x6AF;&#x647; &#x628;&#x631;&#x645;&#x6CC;&#x200C;&#x6AF;&#x631;&#x62F;&#x6CC;&#x645;!</p></body></html>'

@@ -1,7 +1,12 @@
 ﻿@model HomePageViewModel
 @{
     ViewData["Title"] = null;
+    var baseUrl = Seo.BaseUrl(Context, SeoOpts.Value);
+    ViewData.AddJsonLd(Seo.WebSite(baseUrl));
+    ViewData.AddJsonLd(Seo.Cafe(baseUrl, SiteOpts.Value, SeoOpts.Value));
 }
+
+<h1 class="sr-only">کافه هپروت؛ کافه، خوردنی فروشی و خنزر پنزر فروشی در تهران</h1>
 
 <section class="hero">
     <svg class="cloud c1" viewBox="0 0 120 60" aria-hidden="true"><use href="#cloud" /></svg>
@@ -18,7 +23,7 @@
             </picture>
         </div>
         <div class="hero-cta">
-            <a class="btn btn-green btn-lg" href="/cafe-menu">☕ منوی کافه</a>
+            <a class="btn btn-green btn-lg" href="@SiteOpts.Value.MenuUrl">☕ منوی کافه</a>
             <a class="btn btn-lg" href="/bakery">🍰 خوردنی فروشی</a>
             <a class="btn btn-red btn-lg" href="/accessory">🧸 خنزر پنزر فروشی</a>
         </div>
@@ -47,7 +52,7 @@
             <h2>امروز کجای هپروتی؟</h2>
         </div>
         <div class="portals">
-            <a class="portal green reveal" href="/cafe-menu">
+            <a class="portal green reveal" href="@SiteOpts.Value.MenuUrl">
                 <span class="tag">منوی کافه</span>
                 <h3>کافه</h3>
                 <p>قهوه، چای بار، دمنوش و صبحونه‌های داغ؛ منو رو ببین و بیا سر بزن.</p>
@@ -110,7 +115,7 @@
             <div class="shelf" id="shelf-cafe">
                 <div class="shelf-head reveal">
                     <h3><img src="~/img/flower-more.webp" alt="" /> از منوی کافه</h3>
-                    <a class="btn btn-sm btn-green" href="/cafe-menu">کل منو ←</a>
+                    <a class="btn btn-sm btn-green" href="@SiteOpts.Value.MenuUrl">کل منو ←</a>
                 </div>
                 <div class="slider">
                     @foreach (var p in Model.CafePicks) { <partial name="_ProductCard" model="p" /> }

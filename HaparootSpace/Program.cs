@@ -31,6 +31,12 @@ builder.Services.Configure<FormOptions>(o =>
 #region Services
 builder.Services.AddHaparootCore(config);
 builder.Services.Configure<SiteOptions>(config.GetSection("Site"));
+builder.Services.Configure<SeoOptions>(config.GetSection("Seo"));
+
+// Razor still HTML-encodes < > & " ' everywhere (XSS protection), but leaves Persian letters as-is
+// instead of turning every character into &#x...; (pages were several times bigger, which hurts SEO/speed).
+builder.Services.Configure<Microsoft.Extensions.WebEncoders.WebEncoderOptions>(o =>
+    o.TextEncoderSettings = new System.Text.Encodings.Web.TextEncoderSettings(System.Text.Unicode.UnicodeRanges.All));
 builder.Services.AddScoped<ImageUploadService>();
 builder.Services.AddHttpContextAccessor();
 
@@ -111,6 +117,8 @@ await DbSeeder.InitializeAsync(app.Services, seed: config.GetValue("Seed:Enabled
 if (config.GetValue("Proxy:TrustForwardedHeaders", false))
     app.UseForwardedHeaders();
 
+app.UseMiddleware<CanonicalHostMiddleware>();   // www -> bare domain (SEO)
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/error");
@@ -138,6 +146,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+app.MapSeoEndpoints();   // /robots.txt, /sitemap.xml
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")

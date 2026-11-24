@@ -1,7 +1,9 @@
+using HaparootSpace.Infrastructure;
 using HaparootSpaceCore.Interfaces;
 using HaparootSpaceDataLayer.Context;
 using HaparootSpaceDataLayer.DTOs;
 using HaparootSpaceDataLayer.Entities;
+using HaparootSpaceDataLayer.Tools;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HaparootSpace.Controllers
@@ -38,12 +40,18 @@ namespace HaparootSpace.Controllers
             Products = await _products.GetShopProducts(ProductGroupType.AccessoryProducts, q)
         });
 
-        [HttpGet("product/{id:int}")]
-        public async Task<IActionResult> Details(int id)
+        // /product/12/کیک-خامه-شکلاتی (the slug is for people and search engines; the id decides).
+        [HttpGet("product/{id:int}/{slug?}")]
+        public async Task<IActionResult> Details(int id, string? slug)
         {
             var product = await _products.GetPublicProduct(id);
             if (product is null || product.ProductGroupId == ProductGroupIds.Cafe)
                 return NotFound();
+
+            // Old or wrong slug -> one canonical address (301), so links never split ranking.
+            if (!string.Equals(slug, PersianText.Slug(product.Name), StringComparison.Ordinal))
+                return RedirectPermanent(Seo.ProductPathEscaped(product));
+
             return View(product);
         }
     }

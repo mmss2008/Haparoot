@@ -32,9 +32,9 @@
                     var img = string.IsNullOrEmpty(p.ImageUrl) ? UiText.FallbackImage(p.ProductGroupId) : p.ImageUrl;
                     var max = Math.Min(Math.Max(p.StockQuantity, item.Quantity), HaparootSpaceCore.Services.CartServices.MaxQuantityPerItem);
                     <li class="item">
-                        <a class="item__img" href="/product/@p.Id"><img src="@img" alt="" loading="lazy" /></a>
+                        <a class="item__img" href="@Seo.ProductPath(p)"><img src="@img" alt="" loading="lazy" /></a>
                         <div>
-                            <a class="item__name" href="/product/@p.Id">@p.Name</a>
+                            <a class="item__name" href="@Seo.ProductPath(p)">@p.Name</a>
                             <div class="item__unit">@PersianText.Toman(item.UnitPrice) / هر عدد</div>
                             <div class="muted" style="font-size:.82rem">@UiText.GroupName(p.ProductGroupId)</div>
                         </div>

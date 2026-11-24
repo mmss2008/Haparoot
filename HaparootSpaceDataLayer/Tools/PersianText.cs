@@ -34,6 +34,32 @@ namespace HaparootSpaceDataLayer.Tools
 
         public static bool IsIranMobile(string? phone) => IranMobileRegex().IsMatch(NormalizePhone(phone));
 
+        // Readable URL part: "کیک خامه‌ای (شکلاتی)" -> "کیک-خامه-ای-شکلاتی"
+        public static string Slug(string? text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                return "item";
+            var sb = new StringBuilder();
+            var dash = false;
+            foreach (var c in text.Trim().ToLowerInvariant())
+            {
+                if (char.IsLetterOrDigit(c))
+                {
+                    sb.Append(c);
+                    dash = false;
+                }
+                else if (!dash && sb.Length > 0)
+                {
+                    sb.Append('-'); // spaces, ZWNJ, punctuation
+                    dash = true;
+                }
+                if (sb.Length >= 60)
+                    break;
+            }
+            var slug = sb.ToString().Trim('-');
+            return slug.Length == 0 ? "item" : slug;
+        }
+
         // ASCII digits only (for OTP codes typed with a Persian keyboard).
         public static string NormalizeDigits(string? value)
         {

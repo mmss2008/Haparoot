@@ -40,6 +40,8 @@ namespace HaparootSpace.Infrastructure
                 h["Permissions-Policy"] = "camera=(), microphone=(), payment=(), usb=(), geolocation=(self)";
                 h["Cross-Origin-Opener-Policy"] = "same-origin";
                 h["Cross-Origin-Resource-Policy"] = "same-origin";
+                if (Seo.IsPrivatePath(context.Request.Path))
+                    h["X-Robots-Tag"] = "noindex, nofollow"; // panels, cart, login: never in search results
                 h.Remove("Server");
                 h.Remove("X-Powered-By");
                 return Task.CompletedTask;

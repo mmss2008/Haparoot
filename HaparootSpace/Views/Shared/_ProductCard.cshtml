@@ -9,11 +9,11 @@
 <article class="p-card @css reveal">
     @if (Model.IsFeatured) { <span class="ribbon">ویژه ✨</span> }
     else if (!isCafe && !inStock) { <span class="ribbon soldout">تموم شد</span> }
-    <a class="thumb" href="@(isCafe ? "/cafe-menu" : $"/product/{Model.Id}")" aria-label="@Model.Name">
+    <a class="thumb" href="@(isCafe ? SiteOpts.Value.MenuUrl : Seo.ProductPath(Model))" aria-label="@Model.Name">
         <img src="@img" alt="@Model.Name" class="@(photo ? "photo" : "")" loading="lazy" width="240" height="240" />
     </a>
     <div class="body">
-        <a class="name" href="@(isCafe ? "/cafe-menu" : $"/product/{Model.Id}")">@Model.Name</a>
+        <a class="name" href="@(isCafe ? SiteOpts.Value.MenuUrl : Seo.ProductPath(Model))">@Model.Name</a>
         @if (!string.IsNullOrEmpty(Model.Description)) { <p class="desc">@Model.Description</p> }
         <div class="foot">
             <span class="price">@PersianText.Toman(Model.Price)</span>

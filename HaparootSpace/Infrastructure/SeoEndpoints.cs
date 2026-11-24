@@ -16,7 +16,9 @@ namespace HaparootSpace.Infrastructure
                 var baseUrl = Seo.BaseUrl(ctx, seo.Value);
                 var sb = new StringBuilder();
                 sb.AppendLine("User-agent: *");
-                foreach (var p in new[] { "/admin", "/superadmin", "/cart", "/me", "/login", "/staff", "/denied", "/status", "/error" })
+                // robots.txt rules are prefixes: a plain "/me" would also block "/menu/", so the profile
+                // page is listed exactly ("$" = end of URL) plus its sub-paths.
+                foreach (var p in new[] { "/admin", "/superadmin", "/cart", "/me$", "/me/", "/login", "/staff", "/denied", "/status/", "/error" })
                     sb.AppendLine("Disallow: " + p);
                 sb.AppendLine("Allow: /");
                 sb.AppendLine();

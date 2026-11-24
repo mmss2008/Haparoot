@@ -57,3 +57,21 @@
 
 ## پیش‌نیاز: SQL Server
 اگر اسکریپت SQL Server پیدا نکند متوقف می‌شود. **SQL Server 2022 Express** (رایگان) را نصب کنید و اسکریپت را دوباره اجرا کنید. کاربری که اسکریپت را اجرا می‌کند باید در SQL Server دسترسی sysadmin داشته باشد؛ کسی که SQL را نصب کرده معمولاً این دسترسی را دارد.
+
+---
+
+# نصب روی هاست Plesk (هاست ویندوز اشتراکی)
+
+روی هاست اشتراکی IIS در اختیار خود Plesk است، پس به‌جای `Install-Haparoot.ps1` از این روش استفاده کنید:
+
+1. **ساخت بسته:** `.\deploy\Build-PleskPackage.ps1`. خروجی: `artifacts\plesk-<تاریخ>\` شامل `site-part*.zip`، `menu-part*.zip` و `app_offline.htm` (هر zip زیر ۹ مگابایت است تا در File Manager آپلود شود).
+2. **دیتابیس:** Plesk ← Databases ← Add Database، روی سرور **MS SQL**، با نام `alamehap_haparootdb` و کاربر `alamehap_hpapp`.
+3. **فایل‌ها:** اول `app_offline.htm` را در `httpdocs` بگذارید. بعد `site-part*.zip` را آپلود کنید، Extract کنید و zip را پاک کنید.
+4. **منو:** Plesk ← Virtual Directories ← Create Virtual Directory با نام `menu` و تیک **Create application**. داخلش `app_offline.htm` و `menu-part*.zip` را آپلود و Extract کنید.
+5. **رمزها:** در `httpdocs/appsettings.Production.json` و `httpdocs/menu/appsettings.Production.json` جای `PUT_...` را پر کنید: رمز دیتابیس، سوپرادمین و SMS.ir.
+6. **روشن کردن:** هر دو `app_offline.htm` را پاک کنید.
+7. **بعد از اولین ورود سوپرادمین:** رمز سوپرادمین را از `appsettings.Production.json` پاک کنید.
+
+> نکته: هر دو برنامه **out-of-process** اجرا می‌شوند، چون در Plesk سایت و `/menu` یک Application Pool مشترک دارند. IIS اجازه نمی‌دهد در یک Pool یک برنامه‌ی in-process و یک برنامه‌ی out-of-process کنار هم باشند (خطای 500.34).
+>
+> **به‌روزرسانی‌های بعدی:** اول `app_offline.htm` را بگذارید، zipها را با گزینه‌ی «Replace existing files» استخراج کنید و بعد `app_offline.htm` را پاک کنید. فایل‌های `appsettings.Production.json` روی سرور را بازنویسی نکنید؛ آن‌ها را از داخل zip حذف کنید یا موقع استخراج جایگزین نکنید.

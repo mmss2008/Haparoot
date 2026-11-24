@@ -2,6 +2,13 @@
 @{
     ViewData["Title"] = Model.Title;
     var action = Model.Kind == ProductGroupType.BakeryProducts ? "/bakery" : "/accessory";
+    ViewData["Description"] = Model.Kind == ProductGroupType.BakeryProducts
+        ? "خوردنی فروشی کافه هپروت: کیک خامه‌ای، چیزکیک، کوکی و دسر خانگی تازه در تهران. قیمت و سفارش آنلاین."
+        : "خنزر پنزر فروشی هپروت: استیکر، ماگ، پیکسل، توت‌بگ و هدیه‌های دست‌ساز با حال‌وهوای هپروت. خرید آنلاین.";
+    // Search results (?q=) point to the plain shop page as the canonical one.
+    ViewData["CanonicalPath"] = action;
+    if (!string.IsNullOrWhiteSpace(Model.Search)) { ViewData["NoIndex"] = true; }
+    ViewData.AddJsonLd(Seo.Breadcrumbs(Seo.BaseUrl(Context, SeoOpts.Value), ("کافه هپروت", "/"), (Model.Title, null)));
 }
 <partial name="_PageHero" model='new PageHeroModel(Model.Title, Model.Subtitle, Model.Accent)' />
 
@@ -15,7 +22,7 @@
         <div class="chip-row">
             <a class="chip @(Model.Kind == ProductGroupType.BakeryProducts ? "on" : "")" href="/bakery">🍰 خوردنی فروشی</a>
             <a class="chip @(Model.Kind == ProductGroupType.AccessoryProducts ? "on" : "")" href="/accessory">🧸 خنزر پنزر فروشی</a>
-            <a class="chip" href="/cafe-menu">☕ منوی کافه</a>
+            <a class="chip" href="@SiteOpts.Value.MenuUrl">☕ منوی کافه</a>
         </div>
     </div>
 

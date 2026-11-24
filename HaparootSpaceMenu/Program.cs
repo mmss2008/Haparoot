@@ -35,6 +35,8 @@ var pathBase = app.Configuration["Menu:PathBase"];
 if (!string.IsNullOrWhiteSpace(pathBase))
     app.UsePathBase(pathBase);
 
+app.UseMiddleware<CanonicalHostMiddleware>();   // www -> bare domain (SEO)
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);

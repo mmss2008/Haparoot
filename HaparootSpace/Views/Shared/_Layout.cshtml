@@ -3,17 +3,56 @@
     string Active(string prefix) => prefix == "/" ? (path == "/" ? "active" : "") : (path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? "active" : "");
     var site = SiteOpts.Value;
     var signedIn = User.Identity?.IsAuthenticated == true;
+
+    // SEO
+    var seo = SeoOpts.Value;
+    var baseUrl = Seo.BaseUrl(Context, seo);
+    var pageTitle = ViewData["Title"] is string t ? t + " | کافه هپروت" : Seo.DefaultTitle;
+    var description = ViewData["Description"] as string ?? Seo.DefaultDescription;
+    if (description.Length > 170) { description = description[..167] + "…"; }
+    var canonical = baseUrl + (ViewData["CanonicalPath"] as string ?? Context.Request.Path.ToUriComponent());
+    var noIndex = ViewData["NoIndex"] is true || Seo.IsPrivatePath(Context.Request.Path) || Context.Response.StatusCode >= 400;
+    var ogImage = Seo.Absolute(baseUrl, ViewData["OgImage"] as string ?? "/img/og-banner.jpg");
+    var ogType = ViewData["OgType"] as string ?? "website";
 }
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@(ViewData["Title"] is string t ? t + " | هپروت" : "هپروت | کافه، بیکری و کانسپت‌شاپ")</title>
-    <meta name="description" content="@(ViewData["Description"] ?? "هپروت؛ کافه، خوردنی فروشی و خنزر پنزر فروشی. با یه گل برو هپروت!")" />
+    <title>@pageTitle</title>
+    <meta name="description" content="@description" />
+    <link rel="canonical" href="@canonical" />
+    <meta name="robots" content="@(noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large")" />
+    <meta property="og:site_name" content="کافه هپروت" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:type" content="@ogType" />
+    <meta property="og:title" content="@pageTitle" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:url" content="@canonical" />
+    <meta property="og:image" content="@ogImage" />
+    <meta property="og:image:alt" content="کافه هپروت؛ با یه گل برو هپروت!" />
+    <meta name="twitter:card" content="summary_large_image" />
+    @if (!string.IsNullOrWhiteSpace(seo.GoogleSiteVerification))
+    {
+        <meta name="google-site-verification" content="@seo.GoogleSiteVerification" />
+    }
+    @if (!string.IsNullOrWhiteSpace(seo.BingSiteVerification))
+    {
+        <meta name="msvalidate.01" content="@seo.BingSiteVerification" />
+    }
     <meta name="theme-color" content="#FFAC5C" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/png" href="~/img/logotype.png" />
+    <link rel="apple-touch-icon" href="~/img/apple-touch-icon.png" />
+    @if (ViewData["JsonLd"] is List<string> jsonLd)
+    {
+        @* JSON-LD is data, not script: the CSP does not apply and the serializer escapes < > & *@
+        foreach (var block in jsonLd)
+        {
+            <!script type="application/ld+json">@Html.Raw(block)</!script>
+        }
+    }
     <link rel="preload" href="~/fonts/doran-fanum-vf.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="~/css/haparoot.css" asp-append-version="true" />
     @await RenderSectionAsync("Head", required: false)
@@ -41,7 +80,7 @@
                             </div></div>
                         </div>
                         <div class="more-section">
-                            <a class="more-head" href="/cafe-menu"><span><i class="dot" style="background:var(--green)"></i>منوی کافه</span><span>☕</span></a>
+                            <a class="more-head" href="@SiteOpts.Value.MenuUrl"><span><i class="dot" style="background:var(--green)"></i>منوی کافه</span><span>☕</span></a>
                         </div>
                         <div class="more-section">
                             <button type="button" class="more-head" data-toggle aria-expanded="false">
@@ -71,7 +110,7 @@
 
             <nav class="nav-links" aria-label="پیوندهای سریع">
                 <a href="/" class="@Active("/")">خانه</a>
-                <a href="/cafe-menu">منوی کافه</a>
+                <a href="@SiteOpts.Value.MenuUrl">منوی کافه</a>
                 <a href="/bakery" class="@Active("/bakery")">خوردنی فروشی</a>
                 <a href="/accessory" class="@Active("/accessory")">خنزر پنزر فروشی</a>
                 <a href="/location" class="@Active("/location")">لوکیشن</a>
@@ -110,7 +149,7 @@
             </div>
             <div class="foot-col">
                 <h4>دسترسی</h4>
-                <a href="/cafe-menu">منوی کافه</a>
+                <a href="@SiteOpts.Value.MenuUrl">منوی کافه</a>
                 <a href="/bakery">خوردنی فروشی</a>
                 <a href="/accessory">خنزر پنزر فروشی</a>
                 <a href="/#collab">همکاری با ما</a>

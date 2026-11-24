@@ -1,7 +1,9 @@
 @model SiteOptions
 @{
-    ViewData["Title"] = "لوکیشن";
+    ViewData["Title"] = "آدرس و لوکیشن";
+    ViewData["Description"] = $"آدرس کافه هپروت: {Model.Address}. ساعت کاری: {Model.Hours}. مسیریابی با نشان و گوگل مپ.";
     var inv = System.Globalization.CultureInfo.InvariantCulture;
+    ViewData.AddJsonLd(Seo.Cafe(Seo.BaseUrl(Context, SeoOpts.Value), Model, SeoOpts.Value));
 }
 @section Head {
     <link rel="stylesheet" href="https://static.neshan.org/sdk/leaflet/v1.9.4/neshan-sdk/v1.0.8/index.css" />

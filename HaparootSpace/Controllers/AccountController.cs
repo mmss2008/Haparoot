@@ -266,7 +266,17 @@ namespace HaparootSpace.Controllers
             }
 
             if (await _users.UpdateProfile(id, model))
+            {
+                // Re-issue the login cookie so the new name shows up right away (header, panels).
+                var fresh = await _users.GetActiveUserWithRole(id);
+                if (fresh is not null)
+                {
+                    var current = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+                    await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, fresh.ToPrincipal(),
+                        current.Properties ?? new AuthenticationProperties());
+                }
                 TempData["ok"] = "اطلاعات ذخیره شد ✔";
+            }
             else
                 TempData["err"] = "ذخیره انجام نشد، دوباره امتحان کن.";
             return RedirectToAction(nameof(Profile));

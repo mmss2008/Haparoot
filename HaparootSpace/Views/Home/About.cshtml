@@ -1,5 +1,7 @@
 @{
     ViewData["Title"] = "درباره ما";
+    ViewData["Description"] = "داستان کافه هپروت: یه کافه‌ی کوچیک و رنگی در تهران با قهوه‌ی تازه، کیک و دسر خانگی و خنزر پنزر فروشی. با یه گل برو هپروت!";
+    ViewData.AddJsonLd(Seo.Cafe(Seo.BaseUrl(Context, SeoOpts.Value), SiteOpts.Value, SeoOpts.Value));
 }
 <partial name="_PageHero" model='new PageHeroModel("درباره هپروت", "یه گل، یه فنجون قهوه، یه عالمه حال خوب", "green")' />
 

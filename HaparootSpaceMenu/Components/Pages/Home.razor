@@ -1,8 +1,26 @@
 ﻿@page "/"
 @rendermode InteractiveServer
 @inject IProduct Products
+@inject NavigationManager Nav
 
-<PageTitle>منوی کافه | هپروت</PageTitle>
+<PageTitle>منوی کافه هپروت | قهوه، چای بار، دمنوش، صبحانه و کیک</PageTitle>
+<HeadContent>
+    <link rel="canonical" href="@Nav.BaseUri" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:site_name" content="کافه هپروت" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="منوی کافه هپروت" />
+    <meta property="og:description" content="منوی کامل کافه هپروت با قیمت: قهوه‌های بر پایه اسپرسو، چای بار، دمنوش، بار سرد، صبحانه و کیک." />
+    <meta property="og:url" content="@Nav.BaseUri" />
+    <meta property="og:image" content="@(Nav.BaseUri + "img/og-banner.jpg")" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    @if (sections is { Count: > 0 })
+    {
+        @((MarkupString)MenuSeo.MenuJsonLd(Nav.BaseUri, sections))
+    }
+</HeadContent>
 
 <section class="menu-hero">
     <div class="wrap">

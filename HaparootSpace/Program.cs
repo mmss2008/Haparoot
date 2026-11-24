@@ -56,8 +56,10 @@ if (string.IsNullOrWhiteSpace(keysPath))
 var dataProtection = builder.Services.AddDataProtection()
     .SetApplicationName("HaparootSpace")
     .PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+// Machine-level DPAPI: works on shared hosting (Plesk) where the app pool has no loaded user profile.
+// The key folder itself is only readable by this site's account.
 if (OperatingSystem.IsWindows())
-    dataProtection.ProtectKeysWithDpapi();
+    dataProtection.ProtectKeysWithDpapi(protectToLocalMachine: true);
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(o =>

@@ -1,0 +1,42 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    ViewData["Description"] = Model.Description;
+    var isBakery = Model.ProductGroupId == HaparootSpaceDataLayer.Context.ProductGroupIds.Bakery;
+    var back = isBakery ? "/bakery" : "/accessory";
+    var photo = !string.IsNullOrEmpty(Model.ImageUrl) && Model.ImageUrl.StartsWith(ImageUploadService.PublicPrefix);
+    var img = string.IsNullOrEmpty(Model.ImageUrl) ? UiText.FallbackImage(Model.ProductGroupId) : Model.ImageUrl;
+    var max = Math.Min(Model.StockQuantity, HaparootSpaceCore.Services.CartServices.MaxQuantityPerItem);
+}
+<partial name="_PageHero" model='new PageHeroModel(UiText.GroupName(Model.ProductGroupId), null, isBakery ? "orange" : "red")' />
+
+<section class="wrap detail">
+    <div class="detail-img reveal">
+        <img src="@img" alt="@Model.Name" class="@(photo ? "photo" : "")" width="600" height="600" />
+    </div>
+    <div class="detail-info reveal">
+        <a class="link" href="@back">← @UiText.GroupName(Model.ProductGroupId)</a>
+        <h2>@Model.Name</h2>
+        @if (!string.IsNullOrEmpty(Model.Description)) { <p class="muted">@Model.Description</p> }
+        <span class="price">@PersianText.Toman(Model.Price)</span>
+
+        @if (max > 0)
+        {
+            <form method="post" action="/cart/add" asp-antiforgery="true" data-ajax-cart style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <input type="hidden" name="returnUrl" value="/product/@Model.Id" />
+                <div class="qty" data-qty>
+                    <button type="button" data-step="1" aria-label="بیشتر">+</button>
+                    <input type="number" name="quantity" value="1" min="1" max="@max" aria-label="تعداد" />
+                    <button type="button" data-step="-1" aria-label="کمتر">−</button>
+                </div>
+                <button type="submit" class="btn btn-red btn-lg">بنداز تو سبد 🛒</button>
+            </form>
+            <p class="muted" style="margin-top:10px;font-size:.9rem">موجودی: @PersianText.ToPersianDigits(Model.StockQuantity) عدد</p>
+        }
+        else
+        {
+            <p class="flash info">فعلاً تموم شده؛ به‌زودی دوباره میاد!</p>
+        }
+    </div>
+</section>

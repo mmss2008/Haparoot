@@ -1,0 +1,87 @@
+@model Cart
+@{
+    ViewData["Title"] = "سبد خرید";
+    var checkout = ViewBag.Checkout as CheckoutViewModel ?? new CheckoutViewModel();
+    var items = Model.Items.OrderBy(i => i.Id).ToList();
+}
+<partial name="_PageHero" model='new PageHeroModel("سبد خرید", null, "")' />
+
+<div class="wrap cart-wrap">
+    <section aria-labelledby="itemsTitle">
+        <div class="list-head">
+            <h2 id="itemsTitle">سفارش شما</h2>
+            @if (items.Count > 0) { <span class="count-pill">@PersianText.ToPersianDigits(Model.TotalQuantity) قلم</span> }
+        </div>
+
+        @if (items.Count == 0)
+        {
+            <div class="empty">
+                <partial name="_Flower" />
+                <h3>سبدت خالیه!</h3>
+                <p>یه کیک تازه یا یه ماگ خوشگل منتظرته.</p>
+                <a class="btn btn-green" href="/bakery">خوردنی فروشی</a>
+                <a class="btn btn-white" href="/accessory">خنزر پنزر فروشی</a>
+            </div>
+        }
+        else
+        {
+            <ul class="items">
+                @foreach (var item in items)
+                {
+                    var p = item.Product;
+                    var img = string.IsNullOrEmpty(p.ImageUrl) ? UiText.FallbackImage(p.ProductGroupId) : p.ImageUrl;
+                    var max = Math.Min(Math.Max(p.StockQuantity, item.Quantity), HaparootSpaceCore.Services.CartServices.MaxQuantityPerItem);
+                    <li class="item">
+                        <a class="item__img" href="/product/@p.Id"><img src="@img" alt="" loading="lazy" /></a>
+                        <div>
+                            <a class="item__name" href="/product/@p.Id">@p.Name</a>
+                            <div class="item__unit">@PersianText.Toman(item.UnitPrice) / هر عدد</div>
+                            <div class="muted" style="font-size:.82rem">@UiText.GroupName(p.ProductGroupId)</div>
+                        </div>
+                        <div class="item__side">
+                            <form method="post" asp-controller="Cart" asp-action="Update">
+                                <input type="hidden" name="itemId" value="@item.Id" />
+                                <div class="qty" data-qty data-autosubmit>
+                                    <button type="button" data-step="1" aria-label="بیشتر">+</button>
+                                    <input type="number" name="quantity" value="@item.Quantity" min="0" max="@max" aria-label="تعداد" />
+                                    <button type="button" data-step="-1" aria-label="کمتر">−</button>
+                                </div>
+                                <noscript><button type="submit" class="btn btn-sm">به‌روزرسانی</button></noscript>
+                            </form>
+                            <form method="post" asp-controller="Cart" asp-action="Remove">
+                                <input type="hidden" name="itemId" value="@item.Id" />
+                                <button type="submit" class="remove">حذف</button>
+                            </form>
+                            <div class="item__total">@PersianText.Toman(item.LineTotal)</div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <aside class="summary" aria-labelledby="sumTitle">
+        <h2 id="sumTitle">خلاصه سفارش</h2>
+        <div class="rows">
+            <div class="row"><span>جمع اقلام</span><span>@PersianText.Toman(Model.TotalPrice)</span></div>
+            <div class="row"><span>هزینه ارسال</span><span class="muted">هنگام تحویل</span></div>
+            <div class="row row--total"><span>مبلغ نهایی</span><span>@PersianText.Toman(Model.TotalPrice)</span></div>
+        </div>
+
+        @if (items.Count > 0)
+        {
+            <form class="form" method="post" asp-controller="Cart" asp-action="Checkout" style="margin-top:10px">
+                <div class="field">
+                    <label for="DeliveryAddress">آدرس تحویل <span class="hint">(اگه خودت میای دنبالش خالی بذار)</span></label>
+                    <textarea id="DeliveryAddress" name="DeliveryAddress" maxlength="300" rows="2">@checkout.DeliveryAddress</textarea>
+                </div>
+                <div class="field">
+                    <label for="CustomerNote">توضیحات</label>
+                    <input id="CustomerNote" name="CustomerNote" maxlength="300" value="@checkout.CustomerNote" placeholder="مثلاً: شمع تولد هم بذارید 🎂" />
+                </div>
+                <button class="btn btn-red btn-lg btn-block" type="submit">ثبت سفارش</button>
+            </form>
+        }
+        <a class="link" href="/" style="display:block;text-align:center;margin-top:14px">ادامه خرید</a>
+    </aside>
+</div>

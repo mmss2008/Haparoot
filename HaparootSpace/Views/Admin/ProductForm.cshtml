@@ -1,0 +1,103 @@
+@model ProductFormPageViewModel
+@{
+    ViewData["Title"] = Model.IsNew ? "محصول جدید" : "ویرایش " + Model.Form.Name;
+}
+<div class="wrap admin">
+    <partial name="_AdminNav" model='"products"' />
+
+    <form class="card form" method="post" action="/admin/products/save" asp-antiforgery="true" enctype="multipart/form-data" novalidate style="max-width:860px">
+        <h3>@(Model.IsNew ? "محصول جدید ✨" : "ویرایش «" + Model.Form.Name + "»")</h3>
+        <div asp-validation-summary="ModelOnly"></div>
+        <input type="hidden" asp-for="Form.Id" />
+        <input type="hidden" asp-for="Form.ImageUrl" />
+
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="Form.Name"></label>
+                <input asp-for="Form.Name" maxlength="100" />
+                <span asp-validation-for="Form.Name"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Form.ProductGroupId"></label>
+                <select asp-for="Form.ProductGroupId">
+                    @foreach (var g in Model.Groups)
+                    {
+                        <option value="@g.Id">@UiText.GroupName(g.Id)</option>
+                    }
+                </select>
+                <span asp-validation-for="Form.ProductGroupId"></span>
+            </div>
+            <div class="field full">
+                <label asp-for="Form.Description"></label>
+                <textarea asp-for="Form.Description" maxlength="500" rows="2"></textarea>
+                <span asp-validation-for="Form.Description"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Form.Price"></label>
+                <input asp-for="Form.Price" type="number" min="0" step="1000" class="ltr" />
+                <span class="hint">به تومان؛ مثلاً ۳۱۰۰۰۰</span>
+                <span asp-validation-for="Form.Price"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Form.SecondaryPrice"></label>
+                <input asp-for="Form.SecondaryPrice" type="number" min="0" step="1000" class="ltr" />
+                <span class="hint">برای منو: مثل «گرم/سرد» یا «۲ تکه/۴ تکه»</span>
+                <span asp-validation-for="Form.SecondaryPrice"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Form.StockQuantity"></label>
+                <input asp-for="Form.StockQuantity" type="number" min="0" class="ltr" />
+                <span class="hint">برای خوردنی/خنزر پنزر فروشی؛ صفر یعنی ناموجود</span>
+                <span asp-validation-for="Form.StockQuantity"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Form.Sku"></label>
+                <input asp-for="Form.Sku" class="ltr" maxlength="30" />
+                <span asp-validation-for="Form.Sku"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Form.MenuSection"></label>
+                <input asp-for="Form.MenuSection" list="sections" maxlength="40" />
+                <datalist id="sections">@foreach (var s in Model.Sections) { <option value="@s"></option> }</datalist>
+                <span asp-validation-for="Form.MenuSection"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Form.MenuCategory"></label>
+                <input asp-for="Form.MenuCategory" list="categories" maxlength="60" />
+                <datalist id="categories">@foreach (var c in Model.Categories) { <option value="@c"></option> }</datalist>
+                <span asp-validation-for="Form.MenuCategory"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Form.SortOrder"></label>
+                <input asp-for="Form.SortOrder" type="number" class="ltr" />
+                <span class="hint">عدد کوچک‌تر = بالاتر</span>
+            </div>
+            <div class="field" style="align-content:end;gap:10px">
+                <label class="check"><input asp-for="Form.IsAvailable" /> قابل سفارش / نمایش</label>
+                <label class="check"><input asp-for="Form.IsFeatured" /> پیشنهاد ویژه صفحه اول</label>
+                <label class="check"><input asp-for="Form.IsHot" /> 🔥 گرم</label>
+                <label class="check"><input asp-for="Form.IsCold" /> 🧊 سرد</label>
+            </div>
+            <div class="field full">
+                <label asp-for="Form.Image"></label>
+                <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+                    @if (!string.IsNullOrEmpty(Model.Form.ImageUrl))
+                    {
+                        <img class="preview-img" src="@Model.Form.ImageUrl" alt="عکس فعلی" />
+                        <label class="check"><input asp-for="Form.RemoveImage" /> حذف عکس فعلی</label>
+                    }
+                    <input asp-for="Form.Image" type="file" accept="image/jpeg,image/png,image/webp" />
+                </div>
+                <span class="hint">JPG، PNG یا WEBP — حداکثر ۲ مگابایت</span>
+                <span asp-validation-for="Form.Image"></span>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="submit" class="btn btn-green btn-lg">ذخیره</button>
+            <a class="btn btn-white btn-lg" href="/admin/products?group=@Model.Form.ProductGroupId">انصراف</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

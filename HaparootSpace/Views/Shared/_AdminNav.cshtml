@@ -1,0 +1,20 @@
+@model string
+@inject HaparootSpaceCore.Interfaces.ICollabRequest Collab
+@{
+    var unread = await Collab.CountUnread();
+}
+<div class="admin-top">
+    <h1><img src="~/img/flower-more-green.webp" alt="" /> پنل @(User.IsInRole(Roles.SuperAdmin) ? "سوپرادمین" : "ادمین")</h1>
+    <span class="muted">سلام @User.Identity?.Name 👋</span>
+</div>
+<nav class="admin-tabs" aria-label="بخش‌های پنل">
+    <a href="/admin" class="@(Model == "dash" ? "on" : "")">داشبورد</a>
+    <a href="/admin/products" class="@(Model == "products" ? "on" : "")">محصولات</a>
+    <a href="/admin/orders" class="@(Model == "orders" ? "on" : "")">سفارش‌ها</a>
+    <a href="/admin/collab" class="@(Model == "collab" ? "on" : "")">پیام‌های همکاری @if (unread > 0) { <span class="count">@PersianText.ToPersianDigits(unread)</span> }</a>
+    @if (User.IsInRole(Roles.SuperAdmin))
+    {
+        <a href="/superadmin" class="@(Model == "users" ? "on" : "")">کاربران و دسترسی‌ها</a>
+    }
+    <a href="/cafe-menu" target="_blank" rel="noopener">منوی کافه ↗</a>
+</nav>

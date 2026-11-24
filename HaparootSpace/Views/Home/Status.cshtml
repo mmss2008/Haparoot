@@ -1,0 +1,19 @@
+@model int
+@{
+    var (title, text) = Model switch
+    {
+        404 => ("گم شدی؟", "این صفحه تو هپروت نیست! شاید جابه‌جا شده یا آدرس اشتباهه."),
+        403 => ("اجازه نداری!", "این بخش برای تو باز نیست."),
+        400 => ("درخواست نامعتبر", "درخواست درست نبود؛ صفحه را تازه کن و دوباره امتحان کن."),
+        429 => ("یه کم یواش‌تر!", "درخواست‌هات زیاد شد. چند دقیقه دیگه امتحان کن."),
+        _ => ("اوپس!", "یه چیزی درست کار نکرد.")
+    };
+    ViewData["Title"] = title;
+}
+<section class="wrap oops">
+    <span class="big">@PersianText.ToPersianDigits(Model)</span>
+    <img src="~/img/sticker-yellow-1.webp" alt="" width="200" height="200" />
+    <h2>@title</h2>
+    <p class="muted">@text</p>
+    <p style="margin-top:18px"><a class="btn btn-green" href="/">برگشت به خانه</a> <a class="btn btn-white" href="/cafe-menu">منوی کافه</a></p>
+</section>

@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "درباره ما";
+}
+<partial name="_PageHero" model='new PageHeroModel("درباره هپروت", "یه گل، یه فنجون قهوه، یه عالمه حال خوب", "green")' />
+
+<section class="section">
+    <div class="wrap story">
+        <div class="reveal">
+            <h2 class="section-head" style="text-align:right;margin-bottom:14px"><span class="kicker">قصه‌ی ما</span></h2>
+            <p>هپروت از یه ایده‌ی ساده شروع شد: جایی که آدم‌ها با یه گل بیان و با یه دنیا حال خوب برگردن. یه کافه‌ی کوچیک که بوی قهوه‌ی تازه‌اش تا سر کوچه می‌ره.</p>
+            <p>کنار کافه، «خوردنی فروشی» داریم که کیک‌ها و کوکی‌هاش هر روز تازه از فر بیرون میان، و «خنزر پنزر فروشی» که پر از استیکر، ماگ و خرت‌وپرت‌های دوست‌داشتنیه؛ کار دست هنرمندها و برندهای کوچیک.</p>
+            <p>اینجا همه‌چیز یه کم کارتونی‌تر، یه کم رنگی‌تر و یه کم مهربون‌تره. پس <b>با یه گل برو هپروت!</b></p>
+            <a class="btn btn-green" href="/location">بیا پیدامون کن 📍</a>
+        </div>
+        <div class="art reveal">
+            <img src="~/img/mascot-cup.webp" alt="گل هپروت با لیوان قهوه" width="700" height="700" loading="lazy" />
+            <img class="s2" src="~/img/sticker-yellow-2.webp" alt="" width="360" height="360" loading="lazy" />
+        </div>
+    </div>
+
+    <div class="wrap values">
+        <div class="card value reveal"><span class="big">☕</span><h4>قهوه‌ی تازه</h4><p class="muted">دانه‌های تازه، دم‌آوری با حوصله.</p></div>
+        <div class="card value reveal"><span class="big">🍰</span><h4>خوردنی خونگی</h4><p class="muted">هر روز تازه، با مواد اولیه‌ی خوب.</p></div>
+        <div class="card value reveal"><span class="big">🌼</span><h4>حال خوب</h4><p class="muted">جایی برای دوست‌ها، کتاب و گپ‌های طولانی.</p></div>
+    </div>
+</section>

@@ -103,7 +103,10 @@ namespace HaparootSpaceCore.Services
         {
             try
             {
-                return await _context.Roles.FirstOrDefaultAsync(x => x.Name.ToString() == name);
+                // Compare as enum values so the query translates on every database provider.
+                if (!Enum.TryParse<RoleType>(name, ignoreCase: true, out var roleType))
+                    return null;
+                return await _context.Roles.FirstOrDefaultAsync(x => x.Name == roleType);
             }
             catch (Exception ex)
             {

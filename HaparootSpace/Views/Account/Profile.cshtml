@@ -1,0 +1,97 @@
+@model ProfilePageViewModel
+@{
+    ViewData["Title"] = "پروفایل من";
+    var open = ViewBag.OpenTab as string ?? "panel-orders";
+    var toGo = ProfilePageViewModel.StampsPerReward - Model.Stamps;
+}
+<partial name="_PageHero" model='new PageHeroModel("پروفایل من", null, "green")' />
+
+<div class="wrap profile">
+    <aside class="card side reveal">
+        <div class="avatar"><img src="~/img/flower-more.webp" alt="" /></div>
+        <h2>@Model.User.Name</h2>
+        <p class="muted ltr" style="text-align:center">@PersianText.MaskPhone(Model.User.PhoneNumber)</p>
+        <div class="stats">
+            <div class="stat"><b>@PersianText.ToPersianDigits(Model.Orders.Count)</b><span>سفارش</span></div>
+            <div class="stat"><b>@PersianText.ToPersianDigits(Model.Points)</b><span>امتیاز</span></div>
+            <div class="stat"><b class="ltr">@Model.User.InviteCode</b><span>کد دعوت</span></div>
+        </div>
+        <form method="post" asp-controller="Account" asp-action="Logout">
+            <button type="submit" class="btn btn-white btn-block">خروج از حساب</button>
+        </form>
+    </aside>
+
+    <div>
+        <section class="card reveal" style="margin-bottom:22px;text-align:center">
+            <h3>کارت قهوه ☕</h3>
+            <div class="stamps">
+                @for (var i = 0; i < ProfilePageViewModel.StampsPerReward; i++)
+                {
+                    <span class="stamp @(i < Model.Stamps ? "on" : "")" style="animation-delay:@(i * 0.06)s">
+                        @if (i < Model.Stamps) { <img src="~/img/flower-more.webp" alt="" /> }
+                    </span>
+                }
+            </div>
+            <p class="muted">@PersianText.ToPersianDigits(toGo) سفارش دیگه تا یه قهوه‌ی مهمونِ ما!</p>
+        </section>
+
+        <div class="tabs" role="tablist">
+            <button type="button" class="tab" role="tab" data-panel="panel-orders" aria-selected="@(open == "panel-orders" ? "true" : "false")">سفارش‌های من</button>
+            <button type="button" class="tab" role="tab" data-panel="panel-info" aria-selected="@(open == "panel-info" ? "true" : "false")">اطلاعات حساب</button>
+        </div>
+
+        <section class="card panel" id="panel-orders" hidden="@(open == "panel-orders" ? null : "hidden")">
+            <h3>سفارش‌های من</h3>
+            @if (Model.Orders.Count == 0)
+            {
+                <div class="center" style="padding:20px 0">
+                    <p class="muted">هنوز سفارشی ثبت نکردی.</p>
+                    <a class="btn btn-green" href="/bakery" style="margin-top:10px">اولین سفارش 🍰</a>
+                </div>
+            }
+            @foreach (var o in Model.Orders)
+            {
+                <a class="order-row" href="/me/orders/@o.Id">
+                    <div>
+                        <span class="code">@o.TrackingCode</span>
+                        <div class="muted" style="font-size:.85rem">@PersianText.ShamsiDate(o.CreatedAt) · @PersianText.ToPersianDigits(o.Items.Sum(i => i.Quantity)) قلم</div>
+                    </div>
+                    <span class="status status-@((int)o.Status)">@UiText.Status(o.Status)</span>
+                    <b>@PersianText.Toman(o.TotalPrice)</b>
+                </a>
+            }
+        </section>
+
+        <section class="card panel" id="panel-info" hidden="@(open == "panel-info" ? null : "hidden")">
+            <h3>اطلاعات حساب</h3>
+            <form class="form" method="post" asp-controller="Account" asp-action="Profile" novalidate>
+                <div asp-validation-summary="ModelOnly"></div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label asp-for="Edit.Name"></label>
+                        <input asp-for="Edit.Name" maxlength="100" autocomplete="name" />
+                        <span asp-validation-for="Edit.Name"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Edit.Email"></label>
+                        <input asp-for="Edit.Email" class="ltr" maxlength="100" autocomplete="email" />
+                        <span asp-validation-for="Edit.Email"></span>
+                    </div>
+                    <div class="field full">
+                        <label asp-for="Edit.Address"></label>
+                        <textarea asp-for="Edit.Address" maxlength="300" rows="2" autocomplete="street-address"></textarea>
+                        <span asp-validation-for="Edit.Address"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Edit.PostalCode"></label>
+                        <input asp-for="Edit.PostalCode" class="ltr" inputmode="numeric" maxlength="10" autocomplete="postal-code" />
+                        <span asp-validation-for="Edit.PostalCode"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-green">ذخیره تغییرات</button>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

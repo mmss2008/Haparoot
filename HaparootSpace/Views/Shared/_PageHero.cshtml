@@ -1,0 +1,18 @@
+@model PageHeroModel
+<section class="page-hero @Model.Color">
+    <svg class="cloud c1" viewBox="0 0 120 60" aria-hidden="true"><use href="#cloud" /></svg>
+    <svg class="cloud c2" viewBox="0 0 120 60" aria-hidden="true"><use href="#cloud" /></svg>
+    <svg class="cloud c3" viewBox="0 0 120 60" aria-hidden="true"><use href="#cloud" /></svg>
+    <svg class="hill" viewBox="0 0 330 200" aria-hidden="true">
+        <path d="M0 200 C 90 190 130 80 152 8 C 176 80 230 190 330 200 Z" fill="#FF4D40" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round" />
+    </svg>
+    <div class="mascot"><partial name="_Flower" /></div>
+    <div class="page-title">
+        <h1>@Model.Title</h1>
+        @if (!string.IsNullOrEmpty(Model.Subtitle))
+        {
+            <br /><p>@Model.Subtitle</p>
+        }
+    </div>
+    <svg class="grass" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="34" fill="url(#blades)" /></svg>
+</section>

@@ -1,0 +1,74 @@
+@model SuperAdminUsersViewModel
+@{
+    ViewData["Title"] = "کاربران و دسترسی‌ها";
+}
+<div class="wrap admin">
+    <partial name="_AdminNav" model='"users"' />
+
+    <form class="filters" method="get" action="/superadmin">
+        <input class="input" type="search" name="q" value="@Model.Search" maxlength="50" placeholder="جستجوی نام یا موبایل" />
+        <button class="btn btn-sm btn-white" type="submit">بگرد</button>
+        <a class="btn btn-sm btn-green" href="/superadmin/staff/new">+ ادمین جدید</a>
+    </form>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>نام</th><th>موبایل</th><th>نقش</th><th>وضعیت</th><th>عضویت</th><th>آخرین ورود</th><th>عملیات</th></tr></thead>
+            <tbody>
+                @foreach (var u in Model.Users)
+                {
+                    var me = u.Id == Model.CurrentUserId;
+                    <tr class="@(u.IsActive ? "" : "off")">
+                        <td><b>@u.Name</b> @if (me) { <span class="pill y">خودت</span> }</td>
+                        <td class="ltr" style="text-align:right">@PersianText.ToPersianDigits(u.PhoneNumber)</td>
+                        <td>
+                            @if (me)
+                            {
+                                <span class="pill k">@UiText.Role(u.Role.Name)</span>
+                            }
+                            else
+                            {
+                                <form class="inline-form" method="post" action="/superadmin/users/@u.Id/role" asp-antiforgery="true">
+                                    <select name="role" aria-label="نقش">
+                                        @foreach (var r in Enum.GetValues<RoleType>())
+                                        {
+                                            <option value="@r" selected="@(r == u.Role.Name)">@UiText.Role(r)</option>
+                                        }
+                                    </select>
+                                    <button class="btn btn-sm btn-white" type="submit">ثبت</button>
+                                </form>
+                            }
+                        </td>
+                        <td>@if (u.IsActive) { <span class="pill g">فعال</span> } else { <span class="pill r">غیرفعال</span> }
+                            @if (u.LockoutEndUtc > DateTime.UtcNow) { <span class="pill o">قفل موقت</span> }</td>
+                        <td>@PersianText.ShamsiDate(u.CreatedAt)</td>
+                        <td>@(u.LastLoginAt is DateTime l ? PersianText.ShamsiDate(l) : "—")</td>
+                        <td>
+                            @if (!me)
+                            {
+                                <div class="actions">
+                                    <form method="post" action="/superadmin/users/@u.Id/active" asp-antiforgery="true" data-confirm="@(u.IsActive ? "این حساب غیرفعال شود؟" : "این حساب فعال شود؟")">
+                                        <input type="hidden" name="active" value="@(u.IsActive ? "false" : "true")" />
+                                        <button class="btn btn-sm @(u.IsActive ? "btn-red" : "btn-green")" type="submit">@(u.IsActive ? "غیرفعال" : "فعال")</button>
+                                    </form>
+                                    @if (u.Role.Name != RoleType.RegularUser)
+                                    {
+                                        <details class="reset">
+                                            <summary>تغییر رمز</summary>
+                                            <form class="inline-form" method="post" action="/superadmin/users/password" asp-antiforgery="true" style="margin-top:6px">
+                                                <input type="hidden" name="UserId" value="@u.Id" />
+                                                <input type="password" name="Password" minlength="10" maxlength="100" autocomplete="new-password" placeholder="حداقل ۱۰ کاراکتر" required />
+                                                <button class="btn btn-sm btn-yellow" type="submit">ثبت</button>
+                                            </form>
+                                        </details>
+                                    }
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="muted" style="margin-top:12px;font-size:.88rem">تغییر نقش، غیرفعال‌سازی یا تغییر رمز، کاربر را از همه‌ی دستگاه‌ها خارج می‌کند. سایت همیشه حداقل یک سوپرادمین نگه می‌دارد.</p>
+</div>

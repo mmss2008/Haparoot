@@ -1,0 +1,49 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "پنل ادمین";
+}
+<div class="wrap admin">
+    <partial name="_AdminNav" model='"dash"' />
+
+    <div class="stat-cards">
+        <div class="stat-card o"><span>سفارش‌های امروز</span><b>@PersianText.ToPersianDigits(Model.TodayOrdersCount)</b></div>
+        <div class="stat-card g"><span>فروش امروز</span><b style="font-size:1.25rem">@PersianText.Toman(Model.TodayRevenue)</b></div>
+        <div class="stat-card r"><span>سفارش‌های باز</span><b>@PersianText.ToPersianDigits(Model.OpenOrdersCount)</b></div>
+        <div class="stat-card y"><span>محصولات</span><b>@PersianText.ToPersianDigits(Model.ProductsCount)</b></div>
+        <div class="stat-card"><span>مشتری‌ها</span><b>@PersianText.ToPersianDigits(Model.UsersCount)</b></div>
+    </div>
+
+    <div class="list-head">
+        <h2>آخرین سفارش‌ها</h2>
+        <a class="btn btn-sm btn-white" href="/admin/orders">همه سفارش‌ها ←</a>
+    </div>
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>کد</th><th>مشتری</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th><th></th></tr></thead>
+            <tbody>
+                @if (Model.LatestOrders.Count == 0)
+                {
+                    <tr><td colspan="6" class="center muted">هنوز سفارشی نیامده.</td></tr>
+                }
+                @foreach (var o in Model.LatestOrders)
+                {
+                    <tr>
+                        <td class="ltr" style="text-align:right"><b>@o.TrackingCode</b></td>
+                        <td>@o.User?.Name</td>
+                        <td>@PersianText.ShamsiDate(o.CreatedAt)</td>
+                        <td>@PersianText.Toman(o.TotalPrice)</td>
+                        <td><span class="status status-@((int)o.Status)">@UiText.Status(o.Status)</span></td>
+                        <td><a class="btn btn-sm btn-white" href="/admin/orders/@o.Id">جزئیات</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="stat-cards" style="margin-top:26px">
+        <a class="stat-card g" href="/admin/products/new?group=3"><b>+</b><span>محصول جدید خوردنی فروشی</span></a>
+        <a class="stat-card r" href="/admin/products/new?group=2"><b>+</b><span>محصول جدید خنزر پنزر فروشی</span></a>
+        <a class="stat-card o" href="/admin/products/new?group=1"><b>+</b><span>آیتم جدید منوی کافه</span></a>
+        <a class="stat-card y" href="/admin/collab"><b>@PersianText.ToPersianDigits(Model.UnreadCollabCount)</b><span>پیام همکاری خوانده‌نشده</span></a>
+    </div>
+</div>

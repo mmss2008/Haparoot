@@ -1,0 +1,42 @@
+@model ShopPageViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    var action = Model.Kind == ProductGroupType.BakeryProducts ? "/bakery" : "/accessory";
+}
+<partial name="_PageHero" model='new PageHeroModel(Model.Title, Model.Subtitle, Model.Accent)' />
+
+<section class="wrap">
+    <div class="toolbar">
+        <form class="search" method="get" action="@action" role="search">
+            <span aria-hidden="true">🔎</span>
+            <input type="search" name="q" value="@Model.Search" maxlength="50" placeholder="دنبال چی می‌گردی؟" aria-label="جستجو" />
+            <button type="submit" class="btn btn-sm btn-green">بگرد</button>
+        </form>
+        <div class="chip-row">
+            <a class="chip @(Model.Kind == ProductGroupType.BakeryProducts ? "on" : "")" href="/bakery">🍰 خوردنی فروشی</a>
+            <a class="chip @(Model.Kind == ProductGroupType.AccessoryProducts ? "on" : "")" href="/accessory">🧸 خنزر پنزر فروشی</a>
+            <a class="chip" href="/cafe-menu">☕ منوی کافه</a>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Search))
+    {
+        <p class="reveal" style="margin-bottom:16px">نتیجه‌ی جستجو برای «<b>@Model.Search</b>» — <a class="link" href="@action">پاک کردن</a></p>
+    }
+
+    @if (Model.Products.Count == 0)
+    {
+        <div class="empty">
+            <img src="~/img/mascot-smile.webp" alt="" width="170" height="170" />
+            <h3>@(string.IsNullOrWhiteSpace(Model.Search) ? "قفسه‌ها دارن پر می‌شن!" : "چیزی پیدا نشد")</h3>
+            <p>@(string.IsNullOrWhiteSpace(Model.Search) ? "به‌زودی محصولات جدید اینجا میان." : "یه کلمه‌ی دیگه امتحان کن.")</p>
+            <a class="btn btn-green" href="/">برگشت به خانه</a>
+        </div>
+    }
+    else
+    {
+        <div class="products-grid" style="padding-bottom:30px">
+            @foreach (var p in Model.Products) { <partial name="_ProductCard" model="p" /> }
+        </div>
+    }
+</section>

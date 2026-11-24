@@ -1,0 +1,44 @@
+@model SiteOptions
+@{
+    ViewData["Title"] = "لوکیشن";
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+}
+@section Head {
+    <link rel="stylesheet" href="https://static.neshan.org/sdk/leaflet/v1.9.4/neshan-sdk/v1.0.8/index.css" />
+}
+<partial name="_PageHero" model='new PageHeroModel("موقعیت ما", "بزن بریم هپروت!", "")' />
+
+<section class="section">
+    <div class="wrap">
+        <div class="map-card reveal" id="mapBox"
+             data-lat="@Model.Latitude.ToString(inv)" data-lng="@Model.Longitude.ToString(inv)"
+             data-zoom="@Model.MapZoom" data-key="@Model.NeshanKey">
+            <div id="map" aria-label="نقشه هپروت"></div>
+            <div class="map-placeholder" id="mapPlaceholder">
+                <div class="float-pin"><span class="shadow"></span><span class="pin"></span></div>
+                <h3>نقشه در حال بارگذاری…</h3>
+                <p class="muted">اگر نقشه نمایش داده نشد، از دکمه‌های مسیریابی پایین استفاده کن.</p>
+            </div>
+        </div>
+
+        <div class="go-sheet reveal">
+            <a class="btn btn-green btn-lg" id="goNeshan" target="_blank" rel="noopener noreferrer" href="https://neshan.org/">🧭 مسیریابی با نشان</a>
+            <a class="btn btn-white btn-lg" id="goGoogle" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps">🗺️ گوگل مپ</a>
+            <button type="button" class="btn btn-yellow btn-lg" id="recenter">🎯 برگشت به هپروت</button>
+        </div>
+
+        <div class="info-grid">
+            <div class="card info-tile reveal"><span class="ic" style="background:var(--red)">📍</span><div><b>آدرس</b><p>@Model.Address</p></div></div>
+            <div class="card info-tile reveal"><span class="ic" style="background:var(--orange)">⏱️</span><div><b>ساعات کاری</b><p>@Model.Hours</p></div></div>
+            <div class="card info-tile reveal"><span class="ic" style="background:var(--green)">📞</span><div><b>تماس</b><p class="ltr" style="text-align:right">@(string.IsNullOrWhiteSpace(Model.Phone) ? "به‌زودی" : PersianText.ToPersianDigits(Model.Phone))</p></div></div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @if (!string.IsNullOrWhiteSpace(Model.NeshanKey))
+    {
+        <script src="https://static.neshan.org/sdk/leaflet/v1.9.4/neshan-sdk/v1.0.8/index.js" defer></script>
+    }
+    <script src="~/js/location.js" asp-append-version="true" defer></script>
+}

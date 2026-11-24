@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Haparoot runtime data (SQLite dev DB, data-protection keys, uploads) — never commit
+**/App_Data/
+*.db
+*.db-shm
+*.db-wal

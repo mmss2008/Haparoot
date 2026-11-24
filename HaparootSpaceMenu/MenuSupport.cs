@@ -27,7 +27,7 @@ namespace HaparootSpaceMenu
                 "frame-ancestors 'none'",
                 "object-src 'none'",
                 "base-uri 'self'",
-                "form-action 'self'") + (env.IsDevelopment() ? "" : "; upgrade-insecure-requests");
+                "form-action 'self'");
         }
 
         public Task Invoke(HttpContext context)
@@ -35,7 +35,7 @@ namespace HaparootSpaceMenu
             context.Response.OnStarting(() =>
             {
                 var h = context.Response.Headers;
-                h.ContentSecurityPolicy = _csp;
+                h.ContentSecurityPolicy = context.Request.IsHttps ? _csp + "; upgrade-insecure-requests" : _csp;
                 h.XContentTypeOptions = "nosniff";
                 h.XFrameOptions = "DENY";
                 h["Referrer-Policy"] = "strict-origin-when-cross-origin";

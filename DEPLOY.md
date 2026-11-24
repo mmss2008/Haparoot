@@ -26,6 +26,8 @@ dotnet run --project HaparootSpaceMenu --launch-profile http  # http://localhost
 
 ## انتشار روی ویندوز سرور (IIS)
 
+> **راه پیشنهادی:** اسکریپت‌های پوشه‌ی [`deploy/`](deploy/README.md). `Build-Package.ps1` بسته را می‌سازد و `Install-Haparoot.ps1` روی سرور همه‌ی مراحل زیر را خودکار انجام می‌دهد. توضیحات پایین برای وقتی است که بخواهید دستی نصب کنید.
+
 ### پیش‌نیازهای سرور
 1. **IIS** همراه با قابلیت **WebSocket Protocol** (منوی Blazor به آن نیاز دارد).
 2. **ASP.NET Core 10 Hosting Bundle**.

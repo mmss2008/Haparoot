@@ -104,14 +104,30 @@ namespace HaparootSpaceCore.Services
                     })
                 };
                 request.Headers.Add("x-api-key", _options.ApiKey);
+                request.Headers.Accept.ParseAdd("application/json");
                 using var response = await _http.SendAsync(request);
-                if (!response.IsSuccessStatusCode)
+                var body = await response.Content.ReadAsStringAsync();
+
+                // SMS.ir answers {"status":1,...} on success; otherwise "message" explains why
+                // (wrong key, wrong template id, low credit). The message never contains the code.
+                int status = 0;
+                string? message = null;
+                try
                 {
-                    _logger.LogError("SMS.ir returned HTTP {Status}.", (int)response.StatusCode);
-                    return false;
+                    using var json = JsonDocument.Parse(body);
+                    if (json.RootElement.TryGetProperty("status", out var s) && s.ValueKind == JsonValueKind.Number)
+                        status = s.GetInt32();
+                    if (json.RootElement.TryGetProperty("message", out var m) && m.ValueKind == JsonValueKind.String)
+                        message = m.GetString();
                 }
-                using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-                return json.RootElement.TryGetProperty("status", out var status) && status.GetInt32() == 1;
+                catch (JsonException) { }
+
+                if (response.IsSuccessStatusCode && status == 1)
+                    return true;
+
+                _logger.LogError("SMS.ir did not send the code: HTTP {Http}, status {Status}, message {Message}.",
+                    (int)response.StatusCode, status, message);
+                return false;
             }
             catch (Exception ex)
             {

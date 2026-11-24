@@ -1,0 +1,58 @@
+@model AdminProductsViewModel
+@{
+    ViewData["Title"] = "محصولات";
+    var ids = HaparootSpaceDataLayer.Context.ProductGroupIds.Cafe;
+}
+<div class="wrap admin">
+    <partial name="_AdminNav" model='"products"' />
+
+    <form class="filters" method="get" action="/admin/products">
+        <a class="chip @(Model.GroupId is null ? "on" : "")" href="/admin/products">همه</a>
+        <a class="chip @(Model.GroupId == 1 ? "on" : "")" href="/admin/products?group=1">☕ منوی کافه</a>
+        <a class="chip @(Model.GroupId == 3 ? "on" : "")" href="/admin/products?group=3">🍰 خوردنی فروشی</a>
+        <a class="chip @(Model.GroupId == 2 ? "on" : "")" href="/admin/products?group=2">🧸 خنزر پنزر فروشی</a>
+        @if (Model.GroupId is not null) { <input type="hidden" name="group" value="@Model.GroupId" /> }
+        <input class="input" type="search" name="q" value="@Model.Search" maxlength="50" placeholder="جستجوی نام یا کد کالا" />
+        <button class="btn btn-sm btn-white" type="submit">بگرد</button>
+        <a class="btn btn-sm btn-green" href="/admin/products/new?group=@(Model.GroupId ?? 3)">+ محصول جدید</a>
+    </form>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th></th><th>نام</th><th>بخش</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+            <tbody>
+                @if (Model.Products.Count == 0)
+                {
+                    <tr><td colspan="7" class="center muted">محصولی پیدا نشد.</td></tr>
+                }
+                @foreach (var p in Model.Products)
+                {
+                    var img = string.IsNullOrEmpty(p.ImageUrl) ? UiText.FallbackImage(p.ProductGroupId) : p.ImageUrl;
+                    <tr class="@(p.IsAvailable ? "" : "off")">
+                        <td><img class="thumb-sm" src="@img" alt="" loading="lazy" /></td>
+                        <td>
+                            <b>@p.Name</b>
+                            @if (p.IsFeatured) { <span class="pill y">ویژه</span> }
+                            @if (p.ProductGroupId == ids && !string.IsNullOrEmpty(p.MenuCategory)) { <div class="muted" style="font-size:.8rem">@p.MenuSection › @p.MenuCategory</div> }
+                        </td>
+                        <td>@UiText.GroupName(p.ProductGroupId)</td>
+                        <td>@PersianText.Toman(p.Price)@if (p.SecondaryPrice is decimal sp) { <span class="muted"> / @PersianText.Toman(sp)</span> }</td>
+                        <td>@(p.ProductGroupId == ids ? "—" : PersianText.ToPersianDigits(p.StockQuantity))</td>
+                        <td>@if (p.IsAvailable) { <span class="pill g">فعال</span> } else { <span class="pill r">غیرفعال</span> }</td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn btn-sm btn-white" href="/admin/products/@p.Id/edit">ویرایش</a>
+                                <form method="post" action="/admin/products/@p.Id/toggle" asp-antiforgery="true">
+                                    <button class="btn btn-sm btn-yellow" type="submit">@(p.IsAvailable ? "غیرفعال کن" : "فعال کن")</button>
+                                </form>
+                                <form method="post" action="/admin/products/@p.Id/delete" asp-antiforgery="true" data-confirm="«@p.Name» حذف شود؟">
+                                    <button class="btn btn-sm btn-red" type="submit">حذف</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

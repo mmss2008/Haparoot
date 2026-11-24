@@ -4,16 +4,22 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>haparoot-space-mvc</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.13" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
+  <!-- MVC and the Blazor menu are two separate web apps that share Core + DataLayer.
+       (A web project referencing another web project breaks static assets and Program, so
+       the old MVC -> Menu reference is replaced with MVC -> Core.) -->
   <ItemGroup>
+    <ProjectReference Include="..\HaparootSpaceCore\HaparootSpaceCore.csproj" />
     <ProjectReference Include="..\HaparootSpaceDataLayer\HaparootSpaceDataLayer.csproj" />
-    <ProjectReference Include="..\HaparootSpaceMenu\HaparootSpaceMenu.csproj" />
   </ItemGroup>
 
 </Project>

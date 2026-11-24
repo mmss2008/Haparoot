@@ -1,0 +1,43 @@
+@model Order
+@{
+    ViewData["Title"] = "سفارش " + Model.TrackingCode;
+}
+<div class="wrap admin">
+    <partial name="_AdminNav" model='"orders"' />
+
+    <div class="card" style="max-width:860px">
+        <div class="list-head">
+            <h2 class="ltr">@Model.TrackingCode</h2>
+            <span class="status status-@((int)Model.Status)">@UiText.Status(Model.Status)</span>
+        </div>
+        <div class="form-grid">
+            <p><b>مشتری:</b> @Model.User?.Name</p>
+            <p><b>موبایل:</b> <a class="link ltr" href="tel:@Model.User?.PhoneNumber">@PersianText.ToPersianDigits(Model.User?.PhoneNumber ?? "")</a></p>
+            <p><b>ثبت:</b> @PersianText.ShamsiDate(Model.CreatedAt)</p>
+            @if (Model.UpdatedAt is DateTime u) { <p><b>آخرین تغییر:</b> @PersianText.ShamsiDate(u)</p> }
+            <p class="full"><b>آدرس تحویل:</b> @(string.IsNullOrEmpty(Model.DeliveryAddress) ? "تحویل حضوری" : Model.DeliveryAddress)</p>
+            @if (!string.IsNullOrEmpty(Model.CustomerNote)) { <p class="full"><b>توضیحات مشتری:</b> @Model.CustomerNote</p> }
+        </div>
+
+        <div class="rows" style="margin-top:12px">
+            @foreach (var i in Model.Items)
+            {
+                <div class="row"><span>@i.ProductNameSnapshot × @PersianText.ToPersianDigits(i.Quantity) <span class="muted">(@PersianText.Toman(i.UnitPrice))</span></span><span>@PersianText.Toman(i.LineTotal)</span></div>
+            }
+            <div class="row row--total"><span>جمع کل</span><span>@PersianText.Toman(Model.TotalPrice)</span></div>
+        </div>
+
+        <form class="inline-form" method="post" action="/admin/orders/@Model.Id/status" asp-antiforgery="true" style="margin-top:18px">
+            <label for="status"><b>تغییر وضعیت:</b></label>
+            <select id="status" name="status">
+                @foreach (var s in Enum.GetValues<OrderStatus>())
+                {
+                    <option value="@s" selected="@(s == Model.Status)">@UiText.Status(s)</option>
+                }
+            </select>
+            <button class="btn btn-sm btn-green" type="submit">ثبت</button>
+        </form>
+        <p class="muted" style="font-size:.85rem;margin-top:8px">لغو سفارش، موجودی محصولات را برمی‌گرداند.</p>
+        <p style="margin-top:16px"><a class="btn btn-white" href="/admin/orders">← همه سفارش‌ها</a></p>
+    </div>
+</div>

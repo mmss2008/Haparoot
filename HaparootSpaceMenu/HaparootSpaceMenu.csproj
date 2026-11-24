@@ -5,12 +5,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <UserSecretsId>haparoot-space-menu</UserSecretsId>
   </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.13" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.11" />
-  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\HaparootSpaceCore\HaparootSpaceCore.csproj" />

@@ -10,7 +10,7 @@ namespace HaparootSpaceDataLayer.Entities
     {
         [Key]
         public Guid Id { get; set; }
-        
+
         [Required]
         public string? Avatar { get; set; } = "No photo.jpg";
         [Required]
@@ -34,7 +34,7 @@ namespace HaparootSpaceDataLayer.Entities
         [ForeignKey(nameof(RoleId))]
         public Role Role { get; set; } = null!;
 
-        
+
         [Required]
         [MaxLength(255)]
         public string PasswordHash { get; set; } = string.Empty;
@@ -52,11 +52,23 @@ namespace HaparootSpaceDataLayer.Entities
 
         public bool IsActive { get; set; } = true;
 
+        #region Security
+        // Changes whenever the role, password or active flag changes, so old login cookies stop working.
+        [Required]
+        [MaxLength(64)]
+        public string SecurityStamp { get; set; } = Guid.NewGuid().ToString("N");
+
+        // Brute-force protection for password logins.
+        public int FailedLoginCount { get; set; }
+
+        public DateTime? LockoutEndUtc { get; set; }
+        #endregion
+
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public DateTime? LastLoginAt { get; set; }
 
-       
+
         public ICollection<Cart> Carts { get; set; } = new List<Cart>();
 
         public override string ToString() => $"{Name} ({Role})";

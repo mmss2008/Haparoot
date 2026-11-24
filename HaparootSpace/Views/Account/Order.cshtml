@@ -1,0 +1,25 @@
+@model Order
+@{
+    ViewData["Title"] = "سفارش " + Model.TrackingCode;
+}
+<partial name="_PageHero" model='new PageHeroModel("جزئیات سفارش", null, "green")' />
+
+<section class="wrap" style="max-width:720px;margin-top:30px">
+    <div class="card reveal">
+        <div class="list-head">
+            <h2 class="ltr">@Model.TrackingCode</h2>
+            <span class="status status-@((int)Model.Status)">@UiText.Status(Model.Status)</span>
+        </div>
+        <p class="muted">ثبت: @PersianText.ShamsiDate(Model.CreatedAt)</p>
+        <div class="rows" style="margin-top:12px">
+            @foreach (var i in Model.Items)
+            {
+                <div class="row"><span>@i.ProductNameSnapshot × @PersianText.ToPersianDigits(i.Quantity)</span><span>@PersianText.Toman(i.LineTotal)</span></div>
+            }
+            <div class="row row--total"><span>جمع کل</span><span>@PersianText.Toman(Model.TotalPrice)</span></div>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.DeliveryAddress)) { <p style="margin-top:12px"><b>آدرس تحویل:</b> @Model.DeliveryAddress</p> }
+        @if (!string.IsNullOrEmpty(Model.CustomerNote)) { <p><b>توضیحات:</b> @Model.CustomerNote</p> }
+        <p style="margin-top:18px"><a class="btn btn-white" href="/me">← برگشت به پروفایل</a></p>
+    </div>
+</section>

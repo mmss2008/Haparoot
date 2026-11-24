@@ -1,0 +1,23 @@
+@model Order
+@{
+    ViewData["Title"] = "سفارش ثبت شد";
+}
+<partial name="_PageHero" model='new PageHeroModel("سفارشت ثبت شد! 🎉", null, "green")' />
+
+<section class="wrap" style="max-width:640px;margin-top:30px">
+    <div class="card center reveal">
+        <img src="~/img/mascot-cup.webp" alt="" width="160" height="160" style="margin:0 auto 10px;border-radius:50%;border:3px solid var(--ink)" />
+        <h2>مرسی که هپروتی هستی 🌼</h2>
+        <p style="margin:10px 0">کد پیگیری سفارش:</p>
+        <p><span class="status status-0 ltr" style="font-size:1.3rem;padding:4px 18px">@Model.TrackingCode</span></p>
+        <div class="rows" style="margin-top:18px;text-align:right">
+            @foreach (var i in Model.Items)
+            {
+                <div class="row"><span>@i.ProductNameSnapshot × @PersianText.ToPersianDigits(i.Quantity)</span><span>@PersianText.Toman(i.LineTotal)</span></div>
+            }
+            <div class="row row--total"><span>جمع کل</span><span>@PersianText.Toman(Model.TotalPrice)</span></div>
+        </div>
+        <p class="muted" style="margin-top:14px">وضعیت: <span class="status status-@((int)Model.Status)">@UiText.Status(Model.Status)</span> — به‌زودی برای هماهنگی پرداخت و تحویل باهات تماس می‌گیریم.</p>
+        <p style="margin-top:18px"><a class="btn btn-green" href="/me">سفارش‌های من</a> <a class="btn btn-white" href="/">خانه</a></p>
+    </div>
+</section>

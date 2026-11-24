@@ -1,0 +1,41 @@
+@model OtpVerifyViewModel
+@{
+    ViewData["Title"] = "کد تایید";
+    var wait = ViewBag.Wait as int? ?? 0;
+}
+<partial name="_PageHero" model='new PageHeroModel("کد تایید", null, "orange")' />
+
+<div class="wrap">
+    <div class="card auth-card">
+        <img class="mascot-top" src="~/img/sticker-yellow-1.webp" alt="" width="110" height="110" />
+        <h3 class="center">کد پیامک‌شده رو وارد کن</h3>
+        <p class="muted center" style="margin-bottom:16px">به شماره‌ی <b class="ltr" style="display:inline-block">@PersianText.MaskPhone(Model.PhoneNumber)</b> فرستادیم. — <a class="link" href="/login">شماره رو عوض کن</a></p>
+
+        <form class="form" method="post" asp-controller="Account" asp-action="Verify" novalidate>
+            <div asp-validation-summary="ModelOnly"></div>
+            <input type="hidden" asp-for="ReturnUrl" />
+            <input type="hidden" asp-for="IsNewUser" />
+            <div class="field">
+                <label asp-for="Code"></label>
+                <input asp-for="Code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="5" placeholder="•••••" autofocus />
+                <span asp-validation-for="Code"></span>
+            </div>
+            @if (Model.IsNewUser)
+            {
+                <div class="field">
+                    <label asp-for="Name"></label>
+                    <input asp-for="Name" maxlength="100" autocomplete="name" placeholder="اسمی که صدات کنیم" />
+                    <span asp-validation-for="Name"></span>
+                </div>
+            }
+            <button type="submit" class="btn btn-green btn-lg btn-block">ورود 🌼</button>
+        </form>
+
+        <form method="post" asp-controller="Account" asp-action="Resend" class="center" style="margin-top:14px">
+            <button type="submit" class="btn btn-sm btn-white" id="resendBtn">ارسال دوباره‌ی کد</button>
+            <span class="muted" data-countdown="@wait" data-target="resendBtn"></span>
+        </form>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

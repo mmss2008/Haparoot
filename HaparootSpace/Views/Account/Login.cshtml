@@ -1,0 +1,30 @@
+@model OtpRequestViewModel
+@{
+    ViewData["Title"] = "ورود / ثبت‌نام";
+}
+<partial name="_PageHero" model='new PageHeroModel("ورود به هپروت", null, "orange")' />
+
+<div class="wrap">
+    <div class="card auth-card">
+        <img class="mascot-top" src="~/img/sticker-green.webp" alt="" width="110" height="110" />
+        <h3 class="center">شماره موبایلت رو بزن</h3>
+        <p class="muted center" style="margin-bottom:16px">یه کد ۵ رقمی برات پیامک می‌کنیم. رمز عبور لازم نیست!</p>
+        <form class="form" method="post" asp-controller="Account" asp-action="Login" novalidate>
+            <div asp-validation-summary="ModelOnly"></div>
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div class="hp-field" aria-hidden="true">
+                <label asp-for="Website">وبسایت</label>
+                <input asp-for="Website" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="field">
+                <label asp-for="PhoneNumber"></label>
+                <input asp-for="PhoneNumber" class="ltr code-input" style="letter-spacing:.12em;font-size:1.3rem" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="09121234567" autofocus />
+                <span asp-validation-for="PhoneNumber"></span>
+            </div>
+            <button type="submit" class="btn btn-red btn-lg btn-block">بفرست کد رو ✉️</button>
+        </form>
+        <p class="muted center" style="margin-top:14px;font-size:.85rem">با ورود، قوانین و حریم خصوصی هپروت را می‌پذیری.</p>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

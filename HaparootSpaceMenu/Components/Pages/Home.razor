@@ -1,336 +1,177 @@
 ﻿@page "/"
+@rendermode InteractiveServer
+@inject IProduct Products
 
- <!-- TABS -->
-  <div class="menu-tabs-wrap">
+<PageTitle>منوی کافه | هپروت</PageTitle>
+
+<section class="menu-hero">
     <div class="wrap">
-      <div class="menu-tabs" id="menuTabs">
-        <button class="menu-tab" data-target="menu-food">خوراکی</button>
-        <button class="menu-tab" data-target="menu-drinks">نوشیدنی</button>
-        <button class="menu-tab" data-target="menu-cakes">کیک‌ها</button>
-        <button class="menu-tab" data-target="menu-syrups">سیروپ‌ها</button>
-      </div>
+        <div class="hero-art" aria-hidden="true">
+            <img class="float" src="img/mascot-smile.webp" alt="" width="120" height="120" />
+        </div>
+        <img class="menu-title-img pop" src="img/logotype.webp" alt="منوی کافه هپروت" width="195" height="150" />
+        <h1 class="menu-title">منوی کافه</h1>
+        <p>همه‌چیز از کافه تا آشپزخونه‌مون، همینجا. بگرد، انتخاب کن، لذت ببر.</p>
+        <div class="legend">
+            <span><img class="flag-icon" src="img/flaghot.webp" alt="" /> گرم</span>
+            <span><img class="flag-icon" src="img/flagcold.webp" alt="" /> سرد</span>
+            <span>قیمت‌ها: هزار تومان</span>
+        </div>
     </div>
-  </div>
+</section>
 
-  <!-- ================= خوراکی ================= -->
-  <section class="menu-group" id="menu-food">
+<div class="menu-tabs-wrap">
     <div class="wrap">
-      <div class="menu-group-head">
-        <div class="yellow-bar"><h2>خوراکی</h2></div>
-      </div>
-      <div class="menu-cats">
-
-        <div class="menu-cat" id="cat-food" style="grid-column:1/-1;">
-          <div class="menu-cat-title"><h3>خوراکی</h3></div>
-
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">نیمرو</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۳۱۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">نیمرو بیکن</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۳۹۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">املت</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۳۷۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">املت قارچ</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۳۴۵<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">املت پپرونی</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۴۳۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">تست شکلات</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۳۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">تست کره مربا</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۵۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">تست پنیر زیتون</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۶۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">تست تخم مرغ</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۳۰۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">فرنچ تست</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۳۳۰<small>ت</small></span></div>
-            <div class="item-desc">با تاپر انتخابی</div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">تست بیکن</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۴۹۵/۳۴۵<small>ت</small></span></div>
-            <div class="item-desc">۲ تکه و ۴ تکه</div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">تست پپرونی</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۴۹۵/۳۴۵<small>ت</small></span></div>
-            <div class="item-desc">۲ تکه و ۴ تکه</div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">بورک گوشت</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۸۵۰/۵۰۰<small>ت</small></span></div>
-            <div class="item-desc">۲ تکه و ۴ تکه</div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">بشقاب مزه و آبجو</span><span class="item-fill"></span><span class="item-price">۹۸۰<small>ت</small></span></div>
-          </div>
+        <div class="menu-tools">
+            <label class="search">
+                <span aria-hidden="true">🔎</span>
+                <span class="sr-only">جستجو در منو</span>
+                <input type="search" placeholder="چی میل داری؟ مثلاً لاته" maxlength="40"
+                       @bind="search" @bind:event="oninput" @bind:after="OnFilterChanged" />
+            </label>
+            <div class="chips" role="group" aria-label="دمای نوشیدنی">
+                <button type="button" class="chip @(temp == Temp.All ? "on" : "")" @onclick="() => SetTemp(Temp.All)">همه</button>
+                <button type="button" class="chip hot @(temp == Temp.Hot ? "on" : "")" @onclick="() => SetTemp(Temp.Hot)"><img class="flag-icon" src="img/flaghot.webp" alt="" /> گرم</button>
+                <button type="button" class="chip cold @(temp == Temp.Cold ? "on" : "")" @onclick="() => SetTemp(Temp.Cold)"><img class="flag-icon" src="img/flagcold.webp" alt="" /> سرد</button>
+            </div>
         </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= نوشیدنی ================= -->
-  <section class="menu-group" id="menu-drinks">
-    <div class="wrap">
-      <div class="menu-group-head">
-        <div class="yellow-bar"><h2>نوشیدنی</h2></div>
-      </div>
-
-      <div class="menu-cats">
-
-        <!-- بر پایه اسپرسو -->
-        <div class="menu-cat" id="cat-espresso">
-          <div class="menu-cat-title"><h3>بر پایه اسپرسو</h3></div>
-
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">اسپرسو</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۱۷۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">اسپرسو دارچینی</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۱۷۵<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">آمریکانو</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۱۹۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">اسپرسو ماکیاتو</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۱۸۵<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">کورتادو</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۰۵<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">کاپوچینو</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۳۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">لاته</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۳۰/۲۵۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">فلت وایت</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۳۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">آفوگاتو</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"></span><span class="item-price">۲۸۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">ترک</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۱۷۰<small>ت</small></span></div>
-          </div>
-        </div>
-
-        <!-- چای بار -->
-        <div class="menu-cat" id="cat-teabar">
-          <div class="menu-cat-title"><h3>چای بار</h3></div>
-
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">چای ایرانی</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۱۰۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">چای لیمو عسل</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۲۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">چای ترش</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۱۸۰/۲۰۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">چای دارچین</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۱۸۰/۲۰۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">چای انگلیسی</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۶۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">چای سبز</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۲۵/۲۴۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">چای هل</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۵۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">چای گل گاو زبان</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۵۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">چای کرک</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۳۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">چای ماسالا</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۳۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">چای ماچا</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۵۰/۲۸۰<small>ت</small></span></div>
-          </div>
-        </div>
-
-        <!-- نوشیدنی‌های گرم -->
-        <div class="menu-cat" id="cat-hotdrinks">
-          <div class="menu-cat-title"><h3>نوشیدنی‌های گرم</h3></div>
-
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">شیر عسل دارچین</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۱۵۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">هات چاکلت</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۳۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">ماچا لاته</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۲۸۰/۳۱۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">ماچا لاته عسل</span><span class="item-fill"></span><span class="item-flags"><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></span><span class="item-price">۳۱۰/۳۵۰<small>ت</small></span></div>
-          </div>
-        </div>
-
-        <!-- دمنوش -->
-        <div class="menu-cat" id="cat-herbal">
-          <div class="menu-cat-title"><h3>دمنوش</h3><img class="flag-icon" src="Resources/FlagHot.png" alt="گرم"></div>
-
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">آرامش</span><span class="item-fill"></span><span class="item-price">۲۳۰<small>ت</small></span></div>
-            <div class="item-desc">گل گاوزبان، هل، به‌لیمو، چای ترش</div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">انرژی</span><span class="item-fill"></span><span class="item-price">۲۴۰<small>ت</small></span></div>
-            <div class="item-desc">به‌لیمو، دارچین، قهوه، چای سبز</div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">سرماخوردگی</span><span class="item-fill"></span><span class="item-price">۲۵۰<small>ت</small></span></div>
-            <div class="item-desc">لیمو، عسل، به‌لیمو، دارچین</div>
-          </div>
-        </div>
-
-        <!-- بار سرد -->
-        <div class="menu-cat" id="cat-colddrinks">
-          <div class="menu-cat-title"><h3>بار سرد</h3><img class="flag-icon" src="Resources/FlagCold.png" alt="سرد"></div>
-
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">شربت سکنجبین</span><span class="item-fill"></span><span class="item-price">۲۰۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">آیس تی</span><span class="item-fill"></span><span class="item-price">۲۲۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">لیموناد</span><span class="item-fill"></span><span class="item-price">۲۳۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">موهیتو</span><span class="item-fill"></span><span class="item-price">۲۴۵<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">بداهه</span><span class="item-fill"></span><span class="item-price">۲۵۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">انار پرتغال</span><span class="item-fill"></span><span class="item-price">۳۲۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">کبود</span><span class="item-fill"></span><span class="item-price">۳۸۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">مکزیکو</span><span class="item-fill"></span><span class="item-price">۴۲۰<small>ت</small></span></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= کیک‌ها ================= -->
-  <section class="menu-group" id="menu-cakes">
-    <div class="wrap">
-      <div class="menu-group-head">
-        <div class="yellow-bar"><h2>کیک‌ها</h2></div>
-      </div>
-      <div class="menu-cats">
-
-        <div class="menu-cat" id="cat-cakes" style="grid-column:1/-1;">
-          <div class="menu-cat-title"><h3>کیک و دسر</h3></div>
-
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">سن سباستین</span><span class="item-fill"></span><span class="item-price">۲۵۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">تیرامیسو</span><span class="item-fill"></span><span class="item-price">۲۶۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">پاپس کوکی</span><span class="item-fill"></span><span class="item-price">۲۶۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">کوکی فرایز</span><span class="item-fill"></span><span class="item-price">۲۶۰<small>ت</small></span></div>
-            <div class="item-desc">با سس انتخابی</div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">جار شکلاتی</span><span class="item-fill"></span><span class="item-price">۲۷۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">جار فلیک</span><span class="item-fill"></span><span class="item-price">۲۷۰<small>ت</small></span></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= سیروپ‌ها ================= -->
-  <section class="menu-group" id="menu-syrups">
-    <div class="wrap">
-      <div class="menu-group-head">
-        <div class="yellow-bar"><h2>سیروپ‌ها</h2></div>
-      </div>
-      <div class="menu-cats">
-
-        <div class="menu-cat" id="cat-syrups" style="grid-column:1/-1;">
-          <div class="menu-cat-title"><h3>سیروپ‌ها</h3></div>
-
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">شکلات</span><span class="item-fill"></span><span class="item-price">۳۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">کارامل</span><span class="item-fill"></span><span class="item-price">۳۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">فندق</span><span class="item-fill"></span><span class="item-price">۴۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">توت فرنگی</span><span class="item-fill"></span><span class="item-price">۴۵<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">نارگیل</span><span class="item-fill"></span><span class="item-price">۵۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">وانیل</span><span class="item-fill"></span><span class="item-price">۵۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">مربا</span><span class="item-fill"></span><span class="item-price">۵۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">عسل</span><span class="item-fill"></span><span class="item-price">۶۰<small>ت</small></span></div>
-          </div>
-          <div class="menu-item">
-            <div class="item-row"><span class="item-name">بستنی</span><span class="item-fill"></span><span class="item-price">۸۰<small>ت</small></span></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-<script>
-    /* ===== تب‌های منو: اسکرول نرم + هایلایت خودکار ===== */
-    const menuTabs = document.querySelectorAll('.menu-tab');
-    const menuGroups = document.querySelectorAll('.menu-group');
-
-    menuTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const target = document.getElementById(tab.dataset.target);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        @if (sections is { Count: > 0 })
+        {
+            <nav class="menu-tabs" aria-label="بخش‌های منو">
+                @for (var i = 0; i < sections.Count; i++)
+                {
+                    var index = i;
+                    var visible = Visible(sections[i]).Any();
+                    <a class="menu-tab @(visible ? "" : "dim")" href="#sec-@index">@sections[i].Name</a>
+                }
+            </nav>
         }
-      });
-    });
+    </div>
+</div>
 
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          menuTabs.forEach(t => t.classList.remove('active'));
-          const activeTab = document.querySelector(`.menu-tab[data-target="${entry.target.id}"]`);
-          if (activeTab) activeTab.classList.add('active');
-        }
-      });
-    }, { rootMargin: '-160px 0px -60% 0px', threshold: 0 });
+@if (sections is null)
+{
+    <div class="wrap loading">
+        <div class="cup">☕<span class="steam"></span></div>
+        <p>منو داره دم می‌کشه…</p>
+    </div>
+}
+else if (sections.Count == 0)
+{
+    <div class="wrap empty">
+        <img src="img/sticker-yellow-1.webp" alt="" width="150" height="150" />
+        <h3>منو به‌زودی اینجاست!</h3>
+    </div>
+}
+else
+{
+    var shown = 0;
+    for (var s = 0; s < sections.Count; s++)
+    {
+        var section = sections[s];
+        var cats = Visible(section).ToList();
+        if (cats.Count == 0) { continue; }
+        shown += cats.Sum(c => c.Items.Count);
+        <section class="menu-group" id="sec-@s" @key="section.Name">
+            <div class="wrap">
+                <div class="menu-group-head">
+                    <div class="yellow-bar">
+                        <h2>@section.Name</h2>
+                        <img class="spin-slow" src="img/flower-more.webp" alt="" width="46" height="42" />
+                    </div>
+                </div>
+                <div class="menu-cats">
+                    @for (var c = 0; c < cats.Count; c++)
+                    {
+                        var cat = cats[c];
+                        <div class="menu-cat @(cats.Count == 1 ? "wide" : "")" style="--i:@c" @key="cat.Name">
+                            <div class="menu-cat-title">
+                                <h3>@cat.Name</h3>
+                                @if (cat.Items.All(p => p.IsHot && !p.IsCold)) { <img class="flag-icon" src="img/flaghot.webp" alt="گرم" /> }
+                                else if (cat.Items.All(p => p.IsCold && !p.IsHot)) { <img class="flag-icon" src="img/flagcold.webp" alt="سرد" /> }
+                                <span class="count">@PersianText.ToPersianDigits(cat.Items.Count)</span>
+                            </div>
+                            @for (var k = 0; k < cat.Items.Count; k++)
+                            {
+                                var p = cat.Items[k];
+                                <div class="menu-item" style="--k:@k" @key="p.Id">
+                                    <div class="item-row">
+                                        <span class="item-name">@p.Name</span>
+                                        <span class="item-fill"></span>
+                                        <span class="item-flags">
+                                            @if (p.IsCold) { <img class="flag-icon" src="img/flagcold.webp" alt="سرد" /> }
+                                            @if (p.IsHot) { <img class="flag-icon" src="img/flaghot.webp" alt="گرم" /> }
+                                        </span>
+                                        <span class="item-price">@Price(p)<small>ت</small></span>
+                                    </div>
+                                    @if (!string.IsNullOrWhiteSpace(p.Description))
+                                    {
+                                        <div class="item-desc">@p.Description</div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+    }
 
-    menuGroups.forEach(g => spy.observe(g));
-</script>
+    @if (shown == 0)
+    {
+        <div class="wrap empty">
+            <img src="img/sticker-yellow-1.webp" alt="" width="150" height="150" />
+            <h3>چیزی پیدا نشد!</h3>
+            <p>یه اسم دیگه امتحان کن یا فیلترها رو بردار.</p>
+            <button type="button" class="chip on" @onclick="Reset">نمایش کل منو</button>
+        </div>
+    }
+}
+
+@code {
+    private enum Temp { All, Hot, Cold }
+
+    private IReadOnlyList<MenuSectionDto>? sections;
+    private string search = string.Empty;
+    private Temp temp = Temp.All;
+
+    protected override async Task OnInitializedAsync()
+    {
+        sections = await Products.GetCafeMenu();
+    }
+
+    private void SetTemp(Temp value) => temp = temp == value ? Temp.All : value;
+
+    private void Reset()
+    {
+        search = string.Empty;
+        temp = Temp.All;
+    }
+
+    private void OnFilterChanged()
+    {
+        if (search.Length > 40)
+            search = search[..40];
+    }
+
+    private bool Matches(Product p)
+    {
+        if (temp == Temp.Hot && !p.IsHot) return false;
+        if (temp == Temp.Cold && !p.IsCold) return false;
+        var q = search.Trim();
+        if (q.Length == 0) return true;
+        return p.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
+               || (p.Description?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false)
+               || (p.MenuCategory?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false);
+    }
+
+    private IEnumerable<MenuCategoryDto> Visible(MenuSectionDto section) =>
+        section.Categories
+            .Select(c => new MenuCategoryDto(c.Name, c.Items.Where(Matches).ToList()))
+            .Where(c => c.Items.Count > 0);
+
+    private static string Price(Product p) =>
+        p.SecondaryPrice is decimal second
+            ? $"{PersianText.ThousandToman(p.Price)}/{PersianText.ThousandToman(second)}"
+            : PersianText.ThousandToman(p.Price);
+}

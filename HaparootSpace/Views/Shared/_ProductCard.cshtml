@@ -1,0 +1,30 @@
+@model Product
+@{
+    var css = UiText.GroupCss(Model.ProductGroupId);
+    var photo = !string.IsNullOrEmpty(Model.ImageUrl) && Model.ImageUrl.StartsWith(ImageUploadService.PublicPrefix);
+    var img = string.IsNullOrEmpty(Model.ImageUrl) ? UiText.FallbackImage(Model.ProductGroupId) : Model.ImageUrl;
+    var inStock = Model.StockQuantity > 0;
+    var isCafe = Model.ProductGroupId == HaparootSpaceDataLayer.Context.ProductGroupIds.Cafe;
+}
+<article class="p-card @css reveal">
+    @if (Model.IsFeatured) { <span class="ribbon">ویژه ✨</span> }
+    else if (!isCafe && !inStock) { <span class="ribbon soldout">تموم شد</span> }
+    <a class="thumb" href="@(isCafe ? "/cafe-menu" : $"/product/{Model.Id}")" aria-label="@Model.Name">
+        <img src="@img" alt="@Model.Name" class="@(photo ? "photo" : "")" loading="lazy" width="240" height="240" />
+    </a>
+    <div class="body">
+        <a class="name" href="@(isCafe ? "/cafe-menu" : $"/product/{Model.Id}")">@Model.Name</a>
+        @if (!string.IsNullOrEmpty(Model.Description)) { <p class="desc">@Model.Description</p> }
+        <div class="foot">
+            <span class="price">@PersianText.Toman(Model.Price)</span>
+            @if (!isCafe && inStock)
+            {
+                <form method="post" action="/cart/add" asp-antiforgery="true" data-ajax-cart>
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                    <button type="submit" class="add-btn" aria-label="افزودن @Model.Name به سبد" title="افزودن به سبد">+</button>
+                </form>
+            }
+        </div>
+    </div>
+</article>

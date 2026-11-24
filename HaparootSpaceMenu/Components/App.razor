@@ -1,16 +1,19 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="/" />
+    <meta name="theme-color" content="#FDDD1C" />
+    <meta name="description" content="منوی کافه هپروت؛ قهوه، چای بار، دمنوش، خوراکی و کیک. با یه گل برو هپروت!" />
+    @* PathBase is "/menu" on the server (IIS sub-application) and empty locally. *@
+    <base href="@BaseHref" />
     <ResourcePreloader />
-    <link rel="stylesheet" href="@Assets["lib/bootstrap/dist/css/bootstrap.min.css"]" />
-    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="preload" href="fonts/doran-fanum-vf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="@Assets["index.css"]" />
     <link rel="stylesheet" href="@Assets["HaparootSpaceMenu.styles.css"]" />
     <ImportMap />
-    <link rel="icon" type="image/png" href="Resources/Logotype.png" />
+    <link rel="icon" type="image/png" href="img/logotype.png" />
     <HeadOutlet />
 </head>
 
@@ -21,3 +24,10 @@
 </body>
 
 </html>
+
+@code {
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string BaseHref => (HttpContext?.Request.PathBase.Value ?? "") + "/";
+}

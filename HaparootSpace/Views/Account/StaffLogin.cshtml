@@ -1,0 +1,30 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "ورود کارکنان";
+}
+<partial name="_PageHero" model='new PageHeroModel("ورود کارکنان", "ادمین‌ها و سوپرادمین‌ها", "")' />
+
+<div class="wrap">
+    <div class="card auth-card">
+        <img class="mascot-top" src="~/img/mascot-smile.webp" alt="" width="110" height="110" style="border-radius:50%;border:3px solid var(--ink)" />
+        <form class="form" method="post" asp-controller="Account" asp-action="StaffLogin" novalidate>
+            <div asp-validation-summary="ModelOnly"></div>
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div class="field">
+                <label asp-for="PhoneNumber"></label>
+                <input asp-for="PhoneNumber" class="ltr" inputmode="tel" autocomplete="username" maxlength="16" autofocus />
+                <span asp-validation-for="PhoneNumber"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" class="ltr" autocomplete="current-password" maxlength="100" />
+                <span asp-validation-for="Password"></span>
+            </div>
+            <label class="check"><input asp-for="RememberMe" /> مرا تا ۷ روز به خاطر بسپار</label>
+            <button type="submit" class="btn btn-ink btn-lg btn-block">ورود</button>
+        </form>
+        <p class="muted center" style="margin-top:14px;font-size:.85rem">مشتری هستی؟ <a class="link" href="/login">ورود با کد پیامکی</a></p>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

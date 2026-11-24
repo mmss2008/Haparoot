@@ -1,0 +1,13 @@
+@{
+    var ok = TempData["ok"] as string;
+    var err = TempData["err"] as string;
+    var info = TempData["info"] as string;
+}
+@if (ok is not null || err is not null || info is not null)
+{
+    <div class="wrap">
+        @if (ok is not null) { <div class="flash ok" role="status">✔ @ok</div> }
+        @if (err is not null) { <div class="flash err" role="alert">✖ @err</div> }
+        @if (info is not null) { <div class="flash info" role="status">💡 @info</div> }
+    </div>
+}

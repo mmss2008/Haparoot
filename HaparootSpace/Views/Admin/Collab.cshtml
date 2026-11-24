@@ -1,0 +1,33 @@
+@model List<CollabRequest>
+@{
+    ViewData["Title"] = "پیام‌های همکاری";
+}
+<div class="wrap admin">
+    <partial name="_AdminNav" model='"collab"' />
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty"><img src="~/img/mascot-smile.webp" alt="" /><h3>هنوز پیامی نیامده</h3></div>
+    }
+    @foreach (var m in Model)
+    {
+        <article class="card msg-card @(m.IsRead ? "" : "unread")">
+            <div class="meta">
+                <b>@m.Name</b>
+                <span class="pill o">@UiText.Collab(m.Kind)</span>
+                <a class="link ltr" href="tel:@m.PhoneNumber">@PersianText.ToPersianDigits(m.PhoneNumber)</a>
+                <span class="muted">@PersianText.ShamsiDate(m.CreatedAt)</span>
+                @if (!m.IsRead) { <span class="pill r">جدید</span> }
+            </div>
+            @* Plain text only: Razor encodes it, and markup was already rejected on submit. *@
+            <p class="body">@m.Message</p>
+            <div class="actions" style="display:flex;gap:8px;margin-top:10px">
+                @if (!m.IsRead)
+                {
+                    <form method="post" action="/admin/collab/@m.Id/read" asp-antiforgery="true"><button class="btn btn-sm btn-green" type="submit">خواندم ✔</button></form>
+                }
+                <form method="post" action="/admin/collab/@m.Id/delete" asp-antiforgery="true" data-confirm="این پیام حذف شود؟"><button class="btn btn-sm btn-red" type="submit">حذف</button></form>
+            </div>
+        </article>
+    }
+</div>

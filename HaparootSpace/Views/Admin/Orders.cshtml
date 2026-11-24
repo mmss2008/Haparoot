@@ -1,0 +1,40 @@
+@model AdminOrdersViewModel
+@{
+    ViewData["Title"] = "سفارش‌ها";
+}
+<div class="wrap admin">
+    <partial name="_AdminNav" model='"orders"' />
+
+    <div class="filters">
+        <a class="chip @(Model.Status is null ? "on" : "")" href="/admin/orders">همه</a>
+        @foreach (var s in Enum.GetValues<OrderStatus>())
+        {
+            <a class="chip @(Model.Status == s ? "on" : "")" href="/admin/orders?status=@s">@UiText.Status(s)</a>
+        }
+    </div>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>کد</th><th>مشتری</th><th>موبایل</th><th>تاریخ</th><th>اقلام</th><th>مبلغ</th><th>وضعیت</th><th></th></tr></thead>
+            <tbody>
+                @if (Model.Orders.Count == 0)
+                {
+                    <tr><td colspan="8" class="center muted">سفارشی با این وضعیت نیست.</td></tr>
+                }
+                @foreach (var o in Model.Orders)
+                {
+                    <tr>
+                        <td class="ltr" style="text-align:right"><b>@o.TrackingCode</b></td>
+                        <td>@o.User?.Name</td>
+                        <td class="ltr" style="text-align:right">@PersianText.ToPersianDigits(o.User?.PhoneNumber ?? "")</td>
+                        <td>@PersianText.ShamsiDate(o.CreatedAt)</td>
+                        <td>@PersianText.ToPersianDigits(o.Items.Sum(i => i.Quantity))</td>
+                        <td>@PersianText.Toman(o.TotalPrice)</td>
+                        <td><span class="status status-@((int)o.Status)">@UiText.Status(o.Status)</span></td>
+                        <td><a class="btn btn-sm btn-white" href="/admin/orders/@o.Id">جزئیات</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

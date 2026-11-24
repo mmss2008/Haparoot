@@ -1,0 +1,46 @@
+@model StaffCreateViewModel
+@{
+    ViewData["Title"] = "ادمین جدید";
+}
+<div class="wrap admin">
+    <partial name="_AdminNav" model='"users"' />
+
+    <form class="card form" method="post" asp-controller="SuperAdmin" asp-action="NewStaff" novalidate style="max-width:560px">
+        <h3>ساخت حساب کارکنان</h3>
+        <div asp-validation-summary="ModelOnly"></div>
+        <div class="field">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" maxlength="100" />
+            <span asp-validation-for="Name"></span>
+        </div>
+        <div class="field">
+            <label asp-for="PhoneNumber"></label>
+            <input asp-for="PhoneNumber" class="ltr" inputmode="tel" maxlength="16" />
+            <span asp-validation-for="PhoneNumber"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Role"></label>
+            <select asp-for="Role">
+                <option value="@RoleType.Admin">ادمین</option>
+                <option value="@RoleType.SuperAdmin">سوپرادمین</option>
+            </select>
+        </div>
+        <div class="field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="ltr" autocomplete="new-password" maxlength="100" />
+            <span class="hint">حداقل ۱۰ کاراکتر؛ ترکیب حرف و عدد و علامت</span>
+            <span asp-validation-for="Password"></span>
+        </div>
+        <div class="field">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" class="ltr" autocomplete="new-password" maxlength="100" />
+            <span asp-validation-for="ConfirmPassword"></span>
+        </div>
+        <div style="display:flex;gap:10px">
+            <button type="submit" class="btn btn-green">ساخت حساب</button>
+            <a class="btn btn-white" href="/superadmin">انصراف</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

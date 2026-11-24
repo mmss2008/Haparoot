@@ -23,7 +23,7 @@ namespace HaparootSpace.Infrastructure
                 "object-src 'none'",
                 "base-uri 'self'",
                 "form-action 'self'",
-                "manifest-src 'self'") + (env.IsDevelopment() ? "" : "; upgrade-insecure-requests");
+                "manifest-src 'self'");
         }
 
         public Task Invoke(HttpContext context)
@@ -31,7 +31,9 @@ namespace HaparootSpace.Infrastructure
             context.Response.OnStarting(() =>
             {
                 var h = context.Response.Headers;
-                h.ContentSecurityPolicy = _csp;
+                // Only ask the browser to upgrade sub-requests when the page itself came over HTTPS,
+                // so the site still works over plain HTTP before the certificate is installed.
+                h.ContentSecurityPolicy = context.Request.IsHttps ? _csp + "; upgrade-insecure-requests" : _csp;
                 h.XContentTypeOptions = "nosniff";
                 h.XFrameOptions = "DENY";
                 h["Referrer-Policy"] = "strict-origin-when-cross-origin";

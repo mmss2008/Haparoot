@@ -28,7 +28,10 @@ namespace HaparootSpaceCore.Tools
                 else
                     options.UseSqlServer(connectionString, sql => sql.CommandTimeout(30));
 
-                options.ConfigureWarnings(w => w.Ignore(CoreEventId.PossibleIncorrectRequiredNavigationWithQueryFilterInteractionWarning));
+                options.ConfigureWarnings(w => w
+                    .Ignore(CoreEventId.PossibleIncorrectRequiredNavigationWithQueryFilterInteractionWarning)
+                    // Local SQLite runs only: the "haparot_db" schema is meant for SQL Server.
+                    .Ignore(SqliteEventId.SchemaConfiguredWarning));
             });
 
             services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();

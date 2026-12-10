@@ -139,7 +139,8 @@ app.UseStaticFiles(new StaticFileOptions
     ServeUnknownFileTypes = false,
     OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl = "public,max-age=604800"
 });
-
+// Serve files from wwwroot, including files added after publishing.
+app.UseStaticFiles();
 app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();
